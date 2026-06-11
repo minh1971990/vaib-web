@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { displayFont, inter } from "@/lib/fonts";
+import { displayFont, inter, interBody, interNav } from "@/lib/fonts";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +27,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${displayFont.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${interNav.variable} ${interBody.variable} ${displayFont.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

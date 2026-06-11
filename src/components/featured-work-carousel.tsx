@@ -1,0 +1,110 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useState } from "react";
+import { displayFont, interBody } from "@/lib/fonts";
+import { CarouselControls } from "./carousel-controls";
+import { PlaceholderImage } from "./placeholder-image";
+
+const projects = [
+  { id: "yamaha", title: "Project Yamaha" },
+  { id: "heineken", title: "Project Heineken" },
+  { id: "oishi", title: "Project Oishi" },
+  { id: "muji", title: "Project Muji" },
+  { id: "simple", title: "Project Simple" },
+] as const;
+
+function mod(index: number, length: number) {
+  return ((index % length) + length) % length;
+}
+
+function ProjectMeta({
+  title,
+  active,
+  large,
+}: {
+  title: string;
+  active: boolean;
+  large?: boolean;
+}) {
+  return (
+    <div className={`project-card__meta${large ? " project-card__meta--large" : ""}`}>
+      <p
+        className={`project-card__title ${displayFont.className}${active ? " project-card__title--active" : ""}`}
+      >
+        {title}
+      </p>
+      <div className={`project-card__footer ${interBody.className}`}>
+        <div className="project-card__info">
+          <span>Productionhouse</span>
+          <span className="project-card__divider" />
+        </div>
+        <Link
+          href="#"
+          className={`project-card__link${active ? " project-card__link--active" : ""}`}
+        >
+          Chi tiết
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M3.5 10H14.5M14.5 10L10 5.5M14.5 10L10 14.5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export function FeaturedWorkCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const slideCount = projects.length;
+  const featured = projects[activeIndex];
+
+  const compactProjects = [1, 2, 3].map((offset) => projects[mod(activeIndex + offset, slideCount)]);
+
+  const goToPrevious = useCallback(() => {
+    setActiveIndex((current) => mod(current - 1, slideCount));
+  }, [slideCount]);
+
+  const goToNext = useCallback(() => {
+    setActiveIndex((current) => mod(current + 1, slideCount));
+  }, [slideCount]);
+
+  return (
+    <div className="featured-work__grid">
+      <article className="project-card project-card--featured">
+        <div className="project-card__image project-card__image--featured">
+          <PlaceholderImage sizes="550px" />
+          <div className="project-card__image-gradient" />
+          <ProjectMeta title={featured.title} active large />
+        </div>
+      </article>
+
+      <div className="featured-work__carousel">
+        <div className="featured-work__track">
+          {compactProjects.map((project) => (
+            <article key={project.id} className="project-card project-card--compact">
+              <div className="project-card__image project-card__image--compact">
+                <PlaceholderImage sizes="400px" />
+              </div>
+              <ProjectMeta title={project.title} active={false} />
+            </article>
+          ))}
+        </div>
+
+        <CarouselControls
+          slideCount={slideCount}
+          activeIndex={activeIndex}
+          filledOnHover
+          onPrevious={goToPrevious}
+          onNext={goToNext}
+          onSelectIndex={setActiveIndex}
+        />
+      </div>
+    </div>
+  );
+}
