@@ -25,7 +25,7 @@ function mod(index: number, length: number) {
 
 export function ShowReelsCarousel() {
   const reels = useShowReelVideos();
-  const { isAutoplaySession, playbackRequestId, cancelAutoplay } =
+  const { isAutoplaySession, playbackRequestId, cancelAutoplay, setReelPlaying } =
     useShowReelsPlayer();
   const stageRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(stageRef, { rootMargin: "120px" });
@@ -49,7 +49,8 @@ export function ShowReelsCarousel() {
   const releaseStream = useCallback(() => {
     setStreamRequest(null);
     setIsPlaying(false);
-  }, []);
+    setReelPlaying(false);
+  }, [setReelPlaying]);
 
   const requestStream = useCallback((videoId: string, autoplay: boolean) => {
     setStreamRequest({ videoId, autoplay });
@@ -69,17 +70,20 @@ export function ShowReelsCarousel() {
     try {
       await video.play();
       setIsPlaying(true);
+      setReelPlaying(true);
       return true;
     } catch {
       setIsPlaying(false);
+      setReelPlaying(false);
       return false;
     }
-  }, [useBunnyPlayer]);
+  }, [useBunnyPlayer, setReelPlaying]);
 
   const pauseActiveVideo = useCallback(() => {
     if (useBunnyPlayer) {
       activeBunnyRef.current?.pause();
       setIsPlaying(false);
+      setReelPlaying(false);
       return;
     }
 
@@ -89,7 +93,8 @@ export function ShowReelsCarousel() {
     video.pause();
     video.currentTime = 0;
     setIsPlaying(false);
-  }, [useBunnyPlayer]);
+    setReelPlaying(false);
+  }, [useBunnyPlayer, setReelPlaying]);
 
   const advanceToNext = useCallback(() => {
     if (slideCount === 0) return;
@@ -130,7 +135,8 @@ export function ShowReelsCarousel() {
 
   const handleVideoPause = useCallback(() => {
     setIsPlaying(false);
-  }, []);
+    setReelPlaying(false);
+  }, [setReelPlaying]);
 
   const handleActiveVideoClick = useCallback(() => {
     if (!isPlaying) return;
@@ -141,7 +147,8 @@ export function ShowReelsCarousel() {
 
   const handleVideoPlay = useCallback(() => {
     setIsPlaying(true);
-  }, []);
+    setReelPlaying(true);
+  }, [setReelPlaying]);
 
   const handleVideoEnded = useCallback(() => {
     if (!isAutoplaySession) return;
@@ -230,7 +237,10 @@ export function ShowReelsCarousel() {
   const variants: SlideVariant[] = ["side", "active", "side"];
 
   return (
-    <div className="show-reels__stage" ref={stageRef}>
+    <div
+      className={`show-reels__stage${isPlaying ? " show-reels__stage--playing" : ""}`}
+      ref={stageRef}
+    >
       <div className="show-reels__slides">
         {visibleIndexes.map((reelIndex, position) => {
           const reel = reels[reelIndex];

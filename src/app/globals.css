@@ -493,6 +493,33 @@ body.vaib-loading-active {
   padding-block: 70px 50px;
 }
 
+.home-page--showreel-focus > :not(#showreel) {
+  opacity: 0.38;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.show-reels--playing .section-title-frame--show-reels {
+  opacity: 0.45;
+  transition: opacity 0.35s ease;
+}
+
+.show-reels--playing .show-reels__card--side {
+  opacity: 0.2;
+}
+
+.show-reels--playing .carousel-controls--show-reels {
+  opacity: 0.45;
+}
+
+.show-reels--playing .carousel-controls--show-reels .carousel-btn {
+  pointer-events: auto;
+}
+
+.show-reels--playing .show-reels__card--active {
+  z-index: 4;
+}
+
 .show-reels__stage {
   position: relative;
   width: 100%;

@@ -5,6 +5,7 @@ import { FeaturedWorkSection } from "@/components/featured-work-section";
 import { HeroSection } from "@/components/hero-section";
 import { HomeAmbientRegion } from "@/components/home-ambient-region";
 import { HomeGlows } from "@/components/home-glows";
+import { HomePageShell } from "@/components/home-page-shell";
 import { ServicesSection } from "@/components/services-section";
 import { ShowReelsSection } from "@/components/show-reels-section";
 import { SiteFooter } from "@/components/site-footer";
@@ -14,7 +15,7 @@ import { VisualEcosystemSection } from "@/components/visual-ecosystem-section";
 export default function Home() {
   return (
     <ShowReelsPlayerProvider>
-      <main className="home-page">
+      <HomePageShell>
         <HomeGlows />
         <HeroSection />
         <ShowReelsSection />
@@ -27,7 +28,7 @@ export default function Home() {
           <SiteFooter />
         </HomeAmbientRegion>
         <BackToTopButton />
-      </main>
+      </HomePageShell>
     </ShowReelsPlayerProvider>
   );
 }

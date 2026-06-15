@@ -4,4 +4,5 @@ export const showReelDefinitions = [
   { id: "reel-2", label: "Project MUJI", localFile: "vid-2.mp4" },
   { id: "reel-3", label: "Project Heineken 15s", localFile: "vid-3.mp4" },
   { id: "reel-4", label: "Project Heineken 33CL", localFile: "vid-4.mp4" },
+  { id: "reel-5", label: "Project Jollibee", localFile: "vid-5.mp4" },
 ] as const;

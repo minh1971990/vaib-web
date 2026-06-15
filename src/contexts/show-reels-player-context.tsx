@@ -12,6 +12,8 @@ import {
 type ShowReelsPlayerContextValue = {
   isAutoplaySession: boolean;
   playbackRequestId: number;
+  isReelPlaying: boolean;
+  setReelPlaying: (playing: boolean) => void;
   startShowreelPlayback: () => void;
   cancelAutoplay: () => void;
 };
@@ -23,6 +25,11 @@ const ShowReelsPlayerContext = createContext<ShowReelsPlayerContextValue | null>
 export function ShowReelsPlayerProvider({ children }: { children: ReactNode }) {
   const [isAutoplaySession, setIsAutoplaySession] = useState(false);
   const [playbackRequestId, setPlaybackRequestId] = useState(0);
+  const [isReelPlaying, setIsReelPlaying] = useState(false);
+
+  const setReelPlaying = useCallback((playing: boolean) => {
+    setIsReelPlaying(playing);
+  }, []);
 
   const startShowreelPlayback = useCallback(() => {
     const section = document.getElementById("showreel");
@@ -40,10 +47,19 @@ export function ShowReelsPlayerProvider({ children }: { children: ReactNode }) {
     () => ({
       isAutoplaySession,
       playbackRequestId,
+      isReelPlaying,
+      setReelPlaying,
       startShowreelPlayback,
       cancelAutoplay,
     }),
-    [isAutoplaySession, playbackRequestId, startShowreelPlayback, cancelAutoplay],
+    [
+      isAutoplaySession,
+      playbackRequestId,
+      isReelPlaying,
+      setReelPlaying,
+      startShowreelPlayback,
+      cancelAutoplay,
+    ],
   );
 
   return (
