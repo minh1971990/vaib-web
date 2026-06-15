@@ -1,0 +1,45 @@
+<!--
+  Paste into Bunny Stream → vaib-web → Player → Custom HTML head
+  Styles ONLY the large center play button to match show-reels nav arrows.
+-->
+<style>
+  media-play-button.large-play {
+    --media-icon-color: #f0f0f0;
+    --media-primary-color: #f0f0f0;
+    --media-secondary-color: transparent;
+    --media-control-background: transparent;
+    --media-control-hover-background: #00f0ff;
+    --media-button-icon-width: 22px;
+    --media-button-icon-height: 26px;
+
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px !important;
+    min-height: 60px !important;
+    padding: 0 !important;
+    border: 1px solid #f0f0f0 !important;
+    border-radius: 36px !important;
+    background: transparent !important;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25) !important;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease !important;
+  }
+
+  media-play-button.large-play:hover {
+    border-color: #00f0ff !important;
+    background: #00f0ff !important;
+    --media-icon-color: #050505;
+    --media-primary-color: #050505;
+  }
+
+  media-play-button.large-play svg {
+    margin-left: 3px;
+  }
+
+  media-play-button.large-play:not([mediapaused]) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+</style>

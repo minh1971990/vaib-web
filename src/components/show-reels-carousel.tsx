@@ -2,10 +2,20 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useShowReelsPlayer } from "@/contexts/show-reels-player-context";
+import { useInView } from "@/hooks/use-in-view";
 import { useShowReelVideos } from "@/hooks/use-show-reel-videos";
+import {
+  ShowReelBunnyPlayer,
+  type ShowReelBunnyPlayerHandle,
+} from "./show-reel-bunny-player";
 import { CarouselControls } from "./carousel-controls";
 
 type SlideVariant = "side" | "active";
+
+type StreamRequest = {
+  videoId: string;
+  autoplay: boolean;
+};
 
 const SCROLL_PLAY_DELAY_MS = 700;
 
@@ -17,14 +27,40 @@ export function ShowReelsCarousel() {
   const reels = useShowReelVideos();
   const { isAutoplaySession, playbackRequestId, cancelAutoplay } =
     useShowReelsPlayer();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(stageRef, { rootMargin: "120px" });
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [streamRequest, setStreamRequest] = useState<StreamRequest | null>(
+    null,
+  );
   const activeVideoRef = useRef<HTMLVideoElement>(null);
+  const activeBunnyRef = useRef<ShowReelBunnyPlayerHandle>(null);
   const playAfterIndexChangeRef = useRef(false);
   const slideCount = reels.length;
+  const activeReel = reels[activeIndex];
+  const useBunnyPlayer = Boolean(activeReel?.bunnyVideoId);
+  const shouldShowStream =
+    isInView &&
+    Boolean(activeReel?.bunnyVideoId) &&
+    streamRequest?.videoId === activeReel.bunnyVideoId;
+
+  const releaseStream = useCallback(() => {
+    setStreamRequest(null);
+    setIsPlaying(false);
+  }, []);
+
+  const requestStream = useCallback((videoId: string, autoplay: boolean) => {
+    setStreamRequest({ videoId, autoplay });
+  }, []);
 
   const playActiveVideo = useCallback(async () => {
+    if (useBunnyPlayer) {
+      activeBunnyRef.current?.play();
+      return true;
+    }
+
     const video = activeVideoRef.current;
     if (!video) return false;
 
@@ -38,44 +74,70 @@ export function ShowReelsCarousel() {
       setIsPlaying(false);
       return false;
     }
-  }, []);
+  }, [useBunnyPlayer]);
+
+  const pauseActiveVideo = useCallback(() => {
+    if (useBunnyPlayer) {
+      activeBunnyRef.current?.pause();
+      setIsPlaying(false);
+      return;
+    }
+
+    const video = activeVideoRef.current;
+    if (!video) return;
+
+    video.pause();
+    video.currentTime = 0;
+    setIsPlaying(false);
+  }, [useBunnyPlayer]);
 
   const advanceToNext = useCallback(() => {
     if (slideCount === 0) return;
+
+    const nextIndex = mod(activeIndex + 1, slideCount);
+    const nextReel = reels[nextIndex];
+    if (!nextReel?.bunnyVideoId) return;
+
     playAfterIndexChangeRef.current = true;
-    setActiveIndex((current) => mod(current + 1, slideCount));
-  }, [slideCount]);
+    setStreamRequest({ videoId: nextReel.bunnyVideoId, autoplay: true });
+    setActiveIndex(nextIndex);
+  }, [slideCount, activeIndex, reels]);
 
   const goToPrevious = useCallback(() => {
     if (slideCount === 0) return;
     cancelAutoplay();
     playAfterIndexChangeRef.current = false;
+    releaseStream();
     setActiveIndex((current) => mod(current - 1, slideCount));
-  }, [slideCount, cancelAutoplay]);
+  }, [slideCount, cancelAutoplay, releaseStream]);
 
   const goToNext = useCallback(() => {
     if (slideCount === 0) return;
     cancelAutoplay();
     playAfterIndexChangeRef.current = false;
+    releaseStream();
     setActiveIndex((current) => mod(current + 1, slideCount));
-  }, [slideCount, cancelAutoplay]);
+  }, [slideCount, cancelAutoplay, releaseStream]);
 
   const handlePlay = useCallback(() => {
+    if (activeReel?.bunnyVideoId) {
+      requestStream(activeReel.bunnyVideoId, true);
+      return;
+    }
+
     void playActiveVideo();
-  }, [playActiveVideo]);
+  }, [activeReel?.bunnyVideoId, requestStream, playActiveVideo]);
 
   const handleVideoPause = useCallback(() => {
     setIsPlaying(false);
   }, []);
 
   const handleActiveVideoClick = useCallback(() => {
-    const video = activeVideoRef.current;
-    if (!video || !isPlaying) return;
+    if (!isPlaying) return;
 
     cancelAutoplay();
-    video.pause();
-    setIsPlaying(false);
-  }, [isPlaying, cancelAutoplay]);
+    pauseActiveVideo();
+  }, [isPlaying, cancelAutoplay, pauseActiveVideo]);
 
   const handleVideoPlay = useCallback(() => {
     setIsPlaying(true);
@@ -98,36 +160,56 @@ export function ShowReelsCarousel() {
   }, []);
 
   useEffect(() => {
+    if (!isInView) {
+      releaseStream();
+    }
+  }, [isInView, releaseStream]);
+
+  useEffect(() => {
     const video = activeVideoRef.current;
     if (video) {
       video.muted = isMuted;
     }
+
+    activeBunnyRef.current?.setMuted(isMuted);
   }, [isMuted, activeIndex, isPlaying]);
 
   useEffect(() => {
-    const video = activeVideoRef.current;
-    if (!video) return;
+    if (!activeReel?.bunnyVideoId) {
+      releaseStream();
+    }
+  }, [activeReel?.bunnyVideoId, releaseStream]);
 
-    if (playAfterIndexChangeRef.current) {
-      playAfterIndexChangeRef.current = false;
-      void playActiveVideo();
+  useEffect(() => {
+    if (!playAfterIndexChangeRef.current) {
+      setIsPlaying(false);
+      pauseActiveVideo();
       return;
     }
 
-    setIsPlaying(false);
-    video.pause();
-    video.currentTime = 0;
-  }, [activeIndex, playActiveVideo]);
+    playAfterIndexChangeRef.current = false;
+    void playActiveVideo();
+  }, [activeIndex, playActiveVideo, pauseActiveVideo]);
 
   useEffect(() => {
-    if (playbackRequestId === 0 || slideCount === 0) return;
+    if (playbackRequestId === 0 || slideCount === 0 || !isInView) return;
+    if (!activeReel?.bunnyVideoId) return;
+
+    requestStream(activeReel.bunnyVideoId, true);
 
     const timer = window.setTimeout(() => {
       void playActiveVideo();
     }, SCROLL_PLAY_DELAY_MS);
 
     return () => window.clearTimeout(timer);
-  }, [playbackRequestId, slideCount, playActiveVideo]);
+  }, [
+    playbackRequestId,
+    slideCount,
+    isInView,
+    activeReel?.bunnyVideoId,
+    requestStream,
+    playActiveVideo,
+  ]);
 
   if (slideCount === 0) {
     return (
@@ -148,36 +230,81 @@ export function ShowReelsCarousel() {
   const variants: SlideVariant[] = ["side", "active", "side"];
 
   return (
-    <div className="show-reels__stage">
+    <div className="show-reels__stage" ref={stageRef}>
       <div className="show-reels__slides">
         {visibleIndexes.map((reelIndex, position) => {
           const reel = reels[reelIndex];
           const variant = variants[position];
           const isActive = variant === "active";
+          const showPoster =
+            reel.posterUrl && (!isActive || !shouldShowStream || !reel.bunnyVideoId);
 
           return (
             <article
               key={`${reel.id}-${position}`}
               className={`show-reels__card show-reels__card--${variant}`}
+              onClick={
+                isActive && isPlaying && reel.bunnyVideoId
+                  ? handleActiveVideoClick
+                  : undefined
+              }
             >
-              <video
-                ref={isActive ? activeVideoRef : undefined}
-                key={reel.video}
-                className="show-reels__video"
-                src={reel.video}
-                playsInline
-                muted={isActive ? isMuted : true}
-                preload="auto"
-                aria-label={reel.label}
-                onLoadedData={(event) => {
-                  primeVideoFrame(event.currentTarget);
-                }}
-                onPlay={isActive ? handleVideoPlay : undefined}
-                onPause={isActive ? handleVideoPause : undefined}
-                onEnded={isActive ? handleVideoEnded : undefined}
-                onClick={isActive ? handleActiveVideoClick : undefined}
+              {isActive && shouldShowStream && reel.bunnyVideoId ? (
+                <ShowReelBunnyPlayer
+                  key={`${reel.bunnyVideoId}-${streamRequest?.autoplay ? "play" : "idle"}`}
+                  ref={activeBunnyRef}
+                  videoId={reel.bunnyVideoId}
+                  label={reel.label}
+                  isMuted={isMuted}
+                  autoplay={streamRequest?.autoplay ?? false}
+                  onPlay={handleVideoPlay}
+                  onPause={handleVideoPause}
+                  onEnded={handleVideoEnded}
+                />
+              ) : isActive && !reel.bunnyVideoId ? (
+                <video
+                  ref={activeVideoRef}
+                  key={reel.localSrc}
+                  className="show-reels__video"
+                  src={reel.localSrc}
+                  playsInline
+                  muted={isMuted}
+                  preload="none"
+                  aria-label={reel.label}
+                  onLoadedData={(event) => {
+                    primeVideoFrame(event.currentTarget);
+                  }}
+                  onPlay={handleVideoPlay}
+                  onPause={handleVideoPause}
+                  onEnded={handleVideoEnded}
+                  onClick={handleActiveVideoClick}
+                />
+              ) : showPoster ? (
+                <img
+                  src={isInView ? reel.posterUrl! : undefined}
+                  alt=""
+                  className="show-reels__poster"
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : !isActive && !reel.bunnyVideoId ? (
+                <video
+                  key={reel.localSrc}
+                  className="show-reels__video"
+                  src={isInView ? reel.localSrc : undefined}
+                  playsInline
+                  muted
+                  preload="none"
+                  aria-hidden="true"
+                  onLoadedData={(event) => {
+                    primeVideoFrame(event.currentTarget);
+                  }}
+                />
+              ) : null}
+              <div
+                className={`show-reels__overlay show-reels__overlay--${variant}`}
               />
-              <div className={`show-reels__overlay show-reels__overlay--${variant}`} />
               {isActive ? (
                 <button
                   type="button"
@@ -225,7 +352,7 @@ export function ShowReelsCarousel() {
                   )}
                 </button>
               ) : null}
-              {isActive && !isPlaying ? (
+              {isActive && !isPlaying && !shouldShowStream ? (
                 <button
                   type="button"
                   className="show-reels__play"

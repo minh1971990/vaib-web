@@ -2,7 +2,6 @@ import { getSupabasePublicEnv, isSupabaseConfigured } from "@/lib/supabase/env";
 
 export const STORAGE_BUCKETS = {
   images: "images",
-  videos: "videos",
 } as const;
 
 export type StorageBucket =
@@ -36,13 +35,6 @@ export const STORAGE_PATHS = {
       slide3: "ecosystem/slide-3.jpg",
       slide4: "ecosystem/slide-4.jpg",
       slide5: "ecosystem/slide-5.jpg",
-    },
-  },
-  videos: {
-    showReels: {
-      vid1: "showreels/vid-1.mp4",
-      vid2: "showreels/vid-2.mp4",
-      vid3: "showreels/vid-3.mp4",
     },
   },
 } as const;
