@@ -928,6 +928,7 @@ body.vaib-loading-active {
   position: absolute;
   left: 22px;
   top: 17px;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -946,6 +947,36 @@ body.vaib-loading-active {
   background: #000;
 }
 
+.ecosystem-carousel__image img {
+  filter: brightness(0.74) saturate(1);
+}
+
+.ecosystem-carousel__image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.04);
+  pointer-events: none;
+}
+
+.ecosystem-carousel__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.06) 48%,
+    rgba(0, 0, 0, 0.28) 74%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  pointer-events: none;
+}
+
 .ecosystem-carousel__label {
   margin: 0;
   font-weight: 500;
@@ -960,6 +991,7 @@ body.vaib-loading-active {
   position: absolute;
   right: 0;
   top: 48px;
+  z-index: 2;
   width: min(554px, 45%);
 }
 
@@ -969,8 +1001,18 @@ body.vaib-loading-active {
   align-items: flex-start;
   gap: 20px;
   padding: 50px;
-  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 40px;
+  background: linear-gradient(
+    135deg,
+    rgba(8, 14, 16, 0.88) 0%,
+    rgba(4, 8, 10, 0.82) 100%
+  );
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px rgba(0, 0, 0, 0.35);
 }
 
 .ecosystem-carousel__title {
@@ -980,6 +1022,7 @@ body.vaib-loading-active {
   font-size: 36px;
   line-height: 47px;
   text-transform: capitalize;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
 
 .ecosystem-carousel__description {
@@ -989,6 +1032,7 @@ body.vaib-loading-active {
   line-height: 25px;
   text-align: justify;
   color: #f0f0f0;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
 }
 
 .ecosystem-carousel__text-blue {
@@ -997,6 +1041,7 @@ body.vaib-loading-active {
 
 .ecosystem-carousel__text-white {
   color: #f0f0f0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
 }
 
 .carousel-controls--ecosystem {

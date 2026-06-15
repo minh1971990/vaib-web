@@ -1,13 +1,8 @@
 import Image from "next/image";
+import { siteMedia } from "@/config/media";
 import { SectionTitle } from "./section-title";
 
-const brands = [
-  { src: "/brand-logo/logo oishi.png", alt: "Oishi" },
-  { src: "/brand-logo/logo yamaha.png", alt: "Yamaha" },
-  { src: "/brand-logo/logo heniken.png", alt: "Heineken" },
-  { src: "/brand-logo/logo muji.png", alt: "MUJI" },
-  { src: "/brand-logo/logo sample.png", alt: "Simple" },
-] as const;
+const brands = siteMedia.brandLogos;
 
 const TRUSTED_LOGO_COUNT = 15;
 

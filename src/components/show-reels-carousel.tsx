@@ -1,15 +1,10 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { siteMedia } from "@/config/media";
 import { CarouselControls } from "./carousel-controls";
 
-const reels = [
-  { id: "reel-1", label: "Showreel 1", poster: "/homepage-bg.jpeg" },
-  { id: "reel-2", label: "Showreel 2", poster: "/showreel-mock1.jpeg" },
-  { id: "reel-3", label: "Showreel 3", poster: "/homepage-bg.jpeg" },
-  { id: "reel-4", label: "Showreel 4", poster: "/showreel-mock1.jpeg" },
-  { id: "reel-5", label: "Showreel 5", poster: "/homepage-bg.jpeg" },
-] as const;
+const reels = siteMedia.showReels;
 
 type SlideVariant = "side" | "active";
 
@@ -53,6 +48,7 @@ export function ShowReelsCarousel() {
                 key={reel.poster}
                 className="show-reels__video"
                 poster={reel.poster}
+                {...(reel.video ? { src: reel.video } : {})}
                 playsInline
                 muted
                 preload="none"

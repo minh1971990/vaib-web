@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { siteMedia } from "@/config/media";
 import { displayFont } from "@/lib/fonts";
 import { ScrollIndicator } from "./scroll-indicator";
 import { ShowreelButton } from "./showreel-button";
@@ -11,7 +12,7 @@ export function HeroSection() {
     <section className="relative mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col items-center justify-center overflow-hidden rounded-br-[80px]">
       <div className="absolute inset-0 z-0">
         <Image
-          src="/homepage-bg.jpeg"
+          src={siteMedia.homepage.hero}
           alt=""
           fill
           priority

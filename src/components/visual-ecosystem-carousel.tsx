@@ -3,52 +3,10 @@
 import Image from "next/image";
 import { useCallback, useState } from "react";
 import { interBody } from "@/lib/fonts";
+import { useEcosystemPosters } from "@/hooks/use-ecosystem-posters";
 import { CarouselControls } from "./carousel-controls";
 
 const tabs = ["Studio", "Artistry", "Solutions"] as const;
-
-const slides = [
-  {
-    id: "cyclorama",
-    label: "Cyclorama",
-    title: "Bridging the Gap Between Vision & Reality",
-    description:
-      "VAIB là hệ sinh thái sản xuất hình ảnh trọn gói. Chúng tôi kết hợp sức mạnh của Hạ tầng Studio, Đội ngũ Mỹ thuật In-house và Mạng lưới Đạo diễn hàng đầu để hiện thực hóa tầm nhìn thương hiệu của bạn.",
-    poster: "/homepage-bg.jpeg",
-  },
-  {
-    id: "studio-a",
-    label: "Studio A",
-    title: "Professional Studio Complex",
-    description:
-      "Hệ thống 5 studio chuyên nghiệp với trần cao, ánh sáng đa dạng và không gian linh hoạt cho mọi định dạng sản xuất.",
-    poster: "/showreel-mock1.jpeg",
-  },
-  {
-    id: "lighting",
-    label: "Lighting Grid",
-    title: "Precision Lighting Infrastructure",
-    description:
-      "Hạ tầng ánh sáng chuẩn quốc tế, hỗ trợ quay phim, chụp ảnh và sản xuất nội dung thương hiệu.",
-    poster: "/homepage-bg.jpeg",
-  },
-  {
-    id: "artistry",
-    label: "Art Direction",
-    title: "In-house Artistry Team",
-    description:
-      "Đội ngũ mỹ thuật in-house đồng hành từ concept đến set design, đảm bảo tính thẩm mỹ và nhất quán thương hiệu.",
-    poster: "/showreel-mock1.jpeg",
-  },
-  {
-    id: "solutions",
-    label: "Full Solutions",
-    title: "End-to-end Production Solutions",
-    description:
-      "Giải pháp sản xuất trọn gói cho TVC, OOH, digital campaign và event production.",
-    poster: "/homepage-bg.jpeg",
-  },
-] as const;
 
 function mod(index: number, length: number) {
   return ((index % length) + length) % length;
@@ -93,17 +51,18 @@ function SplitColorText({
 }
 
 export function VisualEcosystemCarousel() {
+  const slides = useEcosystemPosters();
   const [activeTab, setActiveTab] = useState<(typeof tabs)[number]>("Studio");
   const [activeIndex, setActiveIndex] = useState(0);
   const slide = slides[activeIndex];
 
   const goToPrevious = useCallback(() => {
     setActiveIndex((current) => mod(current - 1, slides.length));
-  }, []);
+  }, [slides.length]);
 
   const goToNext = useCallback(() => {
     setActiveIndex((current) => mod(current + 1, slides.length));
-  }, []);
+  }, [slides.length]);
 
   return (
     <>
@@ -126,10 +85,11 @@ export function VisualEcosystemCarousel() {
         <div className="ecosystem-carousel__image-wrap">
           <div className="ecosystem-carousel__image">
             <Image
-              key={slide.id}
+              key={slide.poster}
               src={slide.poster}
               alt=""
               fill
+              unoptimized
               sizes="750px"
               className="object-cover"
             />

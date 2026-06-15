@@ -1,6 +1,5 @@
 import Image from "next/image";
-
-const PLACEHOLDER_SRC = "/homepage-bg.jpeg";
+import { siteMedia } from "@/config/media";
 
 type PlaceholderImageProps = {
   alt?: string;
@@ -17,7 +16,7 @@ export function PlaceholderImage({
 }: PlaceholderImageProps) {
   return (
     <Image
-      src={PLACEHOLDER_SRC}
+      src={siteMedia.homepage.hero}
       alt={alt}
       fill
       sizes={sizes}
