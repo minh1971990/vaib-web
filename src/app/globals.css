@@ -859,10 +859,8 @@ body.vaib-loading-active {
   flex-shrink: 0;
   width: 200px;
   height: 159px;
-  padding: 10px;
   overflow: hidden;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.02);
+  background: transparent;
 }
 
 .trusted-by__logo-image {
