@@ -1,5 +1,6 @@
 import { interBody } from "@/lib/fonts";
 import { VisualEcosystemCarousel } from "./visual-ecosystem-carousel";
+import { VisualEcosystemSeeMore } from "./visual-ecosystem-see-more";
 
 export function VisualEcosystemSection() {
   return (
@@ -15,6 +16,7 @@ export function VisualEcosystemSection() {
       </div>
 
       <VisualEcosystemCarousel />
+      <VisualEcosystemSeeMore />
     </section>
   );
 }

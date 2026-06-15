@@ -14,6 +14,7 @@ export const STORAGE_PATHS = {
     homepage: {
       hero: "homepage/hero.jpeg",
       showreelMock1: "homepage/showreel-mock-1.jpeg",
+      seeMore: "homepage/see-more.jpg",
     },
     brandLogos: {
       oishi: "brand-logos/oishi.png",

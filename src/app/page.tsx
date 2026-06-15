@@ -7,7 +7,6 @@ import { HomeGlows } from "@/components/home-glows";
 import { ServicesSection } from "@/components/services-section";
 import { ShowReelsSection } from "@/components/show-reels-section";
 import { SiteFooter } from "@/components/site-footer";
-import { SubscribeSection } from "@/components/subscribe-section";
 import { TrustedBySection } from "@/components/trusted-by-section";
 import { VisualEcosystemSection } from "@/components/visual-ecosystem-section";
 
@@ -21,9 +20,8 @@ export default function Home() {
         <FeaturedWorkSection />
         <TrustedBySection />
         <VisualEcosystemSection />
-        <SubscribeSection />
-        <ServicesSection />
         <ContactSection />
+        <ServicesSection />
         <SiteFooter />
         <BackToTopButton />
       </main>

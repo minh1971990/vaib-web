@@ -20,6 +20,11 @@ export const siteMedia = {
       STORAGE_PATHS.images.homepage.showreelMock1,
       "/showreel-mock1.jpeg",
     ),
+    seeMore: getPublicMediaUrl(
+      STORAGE_BUCKETS.images,
+      STORAGE_PATHS.images.homepage.seeMore,
+      "https://abpttmpthiixkrplolov.supabase.co/storage/v1/object/public/images/homepage/see-more.jpg",
+    ),
   },
   brandLogos: [
     {

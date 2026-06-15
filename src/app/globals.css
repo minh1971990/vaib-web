@@ -892,6 +892,21 @@ body.vaib-loading-active {
     margin-top: 20px;
   }
 
+  .ecosystem-intro-panel {
+    min-height: 320px;
+    padding-block: 40px;
+  }
+
+  .ecosystem-intro-panel--open {
+    min-height: auto;
+    padding-block: 48px;
+  }
+
+  .ecosystem-intro__title {
+    font-size: clamp(24px, 5.5vw, 36px);
+    line-height: 1.2;
+  }
+
   .services-section__grid {
     flex-direction: column;
     align-items: center;
@@ -1079,6 +1094,199 @@ body.vaib-loading-active {
 .carousel-controls--ecosystem {
   margin-top: 14px;
   justify-content: center;
+}
+
+.ecosystem-see-more {
+  width: 100%;
+  max-width: 1440px;
+  margin-top: 10px;
+}
+
+.ecosystem-intro-panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 360px;
+  padding: 48px clamp(16px, 5vw, 80px);
+  overflow: hidden;
+  background: #000000;
+  transition: min-height 0.55s ease;
+}
+
+.ecosystem-intro-panel__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ecosystem-intro-panel__photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  filter: brightness(0.48) saturate(0.12) contrast(1.08);
+  -webkit-mask-image: radial-gradient(
+    ellipse 62% 34% at 50% 50%,
+    #000000 0%,
+    #000000 20%,
+    rgba(0, 0, 0, 0.92) 36%,
+    rgba(0, 0, 0, 0.62) 52%,
+    rgba(0, 0, 0, 0.28) 66%,
+    transparent 80%
+  );
+  mask-image: radial-gradient(
+    ellipse 62% 34% at 50% 50%,
+    #000000 0%,
+    #000000 20%,
+    rgba(0, 0, 0, 0.92) 36%,
+    rgba(0, 0, 0, 0.62) 52%,
+    rgba(0, 0, 0, 0.28) 66%,
+    transparent 80%
+  );
+}
+
+.ecosystem-intro-panel__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 66% 38% at 50% 50%,
+    transparent 0%,
+    transparent 22%,
+    rgba(0, 0, 0, 0.42) 46%,
+    rgba(0, 0, 0, 0.82) 64%,
+    #000000 82%
+  );
+}
+
+.ecosystem-intro-panel--open {
+  min-height: 750px;
+}
+
+.ecosystem-intro__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 638px;
+  padding: 0 10px;
+  gap: 20px;
+}
+
+.ecosystem-intro__title {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-druk-wide), sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 47px;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.ecosystem-intro-panel .ecosystem-intro__title .ecosystem-header__title-light {
+  color: #f0f0f0;
+}
+
+.ecosystem-intro-panel .ecosystem-intro__title .ecosystem-header__title-accent {
+  color: #00f0ff;
+}
+
+.ecosystem-intro__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  width: 100%;
+  margin: 0;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 140%;
+  text-align: justify;
+  color: #ffffff;
+  transition:
+    color 0.4s ease,
+    max-height 0.55s ease;
+}
+
+.ecosystem-intro__preview p {
+  margin: 0;
+}
+
+.ecosystem-intro__preview strong {
+  font-weight: 700;
+}
+
+.ecosystem-intro__preview--dimmed {
+  max-height: 8.5em;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.38);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 55%,
+    rgba(0, 0, 0, 0.35) 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 55%,
+    rgba(0, 0, 0, 0.35) 82%,
+    transparent 100%
+  );
+}
+
+.ecosystem-intro-panel--open .ecosystem-intro__preview {
+  max-height: 2000px;
+  color: #ffffff;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.ecosystem-see-more__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 10px 16px;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #00f0ff;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ecosystem-see-more__trigger:hover {
+  background: rgba(0, 240, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.55);
+}
+
+.ecosystem-see-more__arrow {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+.ecosystem-see-more__arrow--open {
+  transform: rotate(180deg);
 }
 
 /* ── Banner sections (Subscribe / Contact) ── */
