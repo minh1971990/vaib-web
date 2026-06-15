@@ -114,6 +114,148 @@ body {
   object-fit: contain;
 }
 
+/* ── VAIB logo wave loader (ambient-logo 3) ── */
+
+.vaib-logo-loader {
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+}
+
+.vaib-logo-loader--nav {
+  width: clamp(80px, 8vw, 120px);
+  height: auto;
+  aspect-ratio: 231.61 / 97.8;
+  max-height: 47px;
+}
+
+.vaib-logo-loader--hero {
+  position: relative;
+  z-index: 1;
+  width: min(231.61px, 72vw);
+  height: auto;
+  aspect-ratio: 231.61 / 97.8;
+}
+
+.vaib-loading-screen__frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(260px, 72vw);
+  height: min(260px, 72vw);
+}
+
+.vaib-loading-screen__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: vaib-loading-ring-spin 1.6s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.18));
+}
+
+.vaib-loading-screen__ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 185deg,
+    #1a5559 200deg,
+    #3aaba7 245deg,
+    #56d9ee 290deg,
+    #00f0ff 330deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.vaib-loading-screen__ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 318deg,
+    rgba(86, 217, 238, 0.55) 326deg,
+    #00f0ff 334deg,
+    #aaf8ff 342deg,
+    transparent 350deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+@keyframes vaib-loading-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vaib-loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.7s ease,
+    visibility 0.7s ease;
+}
+
+body.vaib-loading-active {
+  overflow: hidden;
+}
+
+.vaib-loading-screen--fading {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vaib-logo-loader__letter {
+    fill: #44c0bd !important;
+  }
+
+  .vaib-loading-screen__ring {
+    animation: none;
+  }
+
+  .vaib-loading-screen__ring::before,
+  .vaib-loading-screen__ring::after {
+    background: rgba(240, 240, 240, 0.12);
+  }
+}
+
 @media (max-width: 720px) {
   .nav-bar__nav {
     gap: 8px;

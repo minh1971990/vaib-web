@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { VaibLoadingScreen } from "@/components/vaib-loading-screen";
 import { displayFont, inter, interBody, interNav } from "@/lib/fonts";
 import "./globals.css";
 
@@ -29,7 +30,10 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${interNav.variable} ${interBody.variable} ${displayFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <VaibLoadingScreen />
+        {children}
+      </body>
     </html>
   );
 }
