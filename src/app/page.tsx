@@ -1,3 +1,4 @@
+import { ShowReelsPlayerProvider } from "@/contexts/show-reels-player-context";
 import { BackToTopButton } from "@/components/back-to-top-button";
 import { ContactSection } from "@/components/contact-section";
 import { FeaturedWorkSection } from "@/components/featured-work-section";
@@ -12,18 +13,20 @@ import { VisualEcosystemSection } from "@/components/visual-ecosystem-section";
 
 export default function Home() {
   return (
-    <main className="home-page">
-      <HomeGlows />
-      <HeroSection />
-      <ShowReelsSection />
-      <FeaturedWorkSection />
-      <TrustedBySection />
-      <VisualEcosystemSection />
-      <SubscribeSection />
-      <ServicesSection />
-      <ContactSection />
-      <SiteFooter />
-      <BackToTopButton />
-    </main>
+    <ShowReelsPlayerProvider>
+      <main className="home-page">
+        <HomeGlows />
+        <HeroSection />
+        <ShowReelsSection />
+        <FeaturedWorkSection />
+        <TrustedBySection />
+        <VisualEcosystemSection />
+        <SubscribeSection />
+        <ServicesSection />
+        <ContactSection />
+        <SiteFooter />
+        <BackToTopButton />
+      </main>
+    </ShowReelsPlayerProvider>
   );
 }

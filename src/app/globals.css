@@ -419,6 +419,50 @@ body.vaib-loading-active {
 
 /* ── Show Reels ── */
 
+.showreel-button {
+  box-sizing: border-box;
+  display: flex;
+  height: 48px;
+  width: 200px;
+  flex-shrink: 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(87.45deg, #136067 0.44%, #10b4b0 100.47%);
+  box-shadow: 0 2px 5px #00f0ff;
+  cursor: pointer;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.showreel-button:hover {
+  filter: brightness(1.1);
+}
+
+.showreel-button:active {
+  opacity: 0.92;
+}
+
+.showreel-button__label {
+  width: 117px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 19px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.showreel-button__arrow {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
 .show-reels {
   padding-block: 70px 50px;
 }
@@ -474,7 +518,7 @@ body.vaib-loading-active {
 }
 
 .show-reels__overlay--side {
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.45);
 }
 
 .show-reels__overlay--active {
@@ -485,7 +529,7 @@ body.vaib-loading-active {
   position: absolute;
   top: 50%;
   left: 50%;
-  z-index: 2;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -497,6 +541,7 @@ body.vaib-loading-active {
   background: rgba(255, 255, 255, 0.5);
   transform: translate(-50%, -50%);
   cursor: pointer;
+  pointer-events: auto;
 }
 
 .show-reels__play-icon {
@@ -507,6 +552,38 @@ body.vaib-loading-active {
   border-top: 10px solid transparent;
   border-bottom: 10px solid transparent;
   border-left: 16px solid #000;
+}
+
+.show-reels__mute {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #f0f0f0;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.show-reels__mute:hover {
+  background: rgba(0, 0, 0, 0.6);
+  color: #00f0ff;
+}
+
+.show-reels__mute svg {
+  width: 20px;
+  height: 20px;
 }
 
 .carousel-controls {
@@ -542,6 +619,10 @@ body.vaib-loading-active {
   align-items: center;
   justify-content: space-between;
   width: min(868px, 90%);
+  pointer-events: none;
+}
+
+.carousel-controls--show-reels .carousel-btn {
   pointer-events: auto;
 }
 

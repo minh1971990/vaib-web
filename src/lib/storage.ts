@@ -39,11 +39,9 @@ export const STORAGE_PATHS = {
   },
   videos: {
     showReels: {
-      reel1: "show-reels/reel-1.mp4",
-      reel2: "show-reels/reel-2.mp4",
-      reel3: "show-reels/reel-3.mp4",
-      reel4: "show-reels/reel-4.mp4",
-      reel5: "show-reels/reel-5.mp4",
+      vid1: "showreels/vid-1.mp4",
+      vid2: "showreels/vid-2.mp4",
+      vid3: "showreels/vid-3.mp4",
     },
   },
 } as const;
