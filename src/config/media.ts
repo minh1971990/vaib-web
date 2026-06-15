@@ -26,6 +26,13 @@ export const siteMedia = {
       "https://abpttmpthiixkrplolov.supabase.co/storage/v1/object/public/images/homepage/see-more.jpg",
     ),
   },
+  contact: {
+    background: getPublicMediaUrl(
+      STORAGE_BUCKETS.images,
+      STORAGE_PATHS.images.ecosystem.slide4,
+      "https://abpttmpthiixkrplolov.supabase.co/storage/v1/object/public/images/ecosystem/slide-4.jpg",
+    ),
+  },
   brandLogos: [
     {
       alt: "Oishi",

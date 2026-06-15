@@ -343,13 +343,39 @@ body.vaib-loading-active {
   opacity: 0.18;
 }
 
-.home-glow--4 {
-  width: 536px;
-  height: 536px;
-  right: -45px;
-  top: 3200px;
-  background: #13666c;
+.home-ambient-region {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.home-ambient-region__glows {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-ambient-region__glow--left {
+  width: 730px;
+  height: 730px;
+  left: -387px;
+  top: 50px;
   opacity: 0.18;
+}
+
+.home-ambient-region__glow--right {
+  width: 730px;
+  height: 730px;
+  top: auto;
+  bottom: 0;
+  left: 975px;
+  opacity: 0.18;
+}
+
+.home-ambient-region > :not(.home-ambient-region__glows) {
+  position: relative;
+  z-index: 1;
 }
 
 .home-section {
@@ -1042,7 +1068,8 @@ body.vaib-loading-active {
   width: min(554px, 45%);
 }
 
-.ecosystem-carousel__card {
+.ecosystem-carousel__card,
+.service-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1393,7 +1420,7 @@ body.vaib-loading-active {
 
 .services-section {
   gap: 15px;
-  padding-block: 70px;
+  padding-block: 50px;
 }
 
 .services-section__title {
@@ -1420,23 +1447,18 @@ body.vaib-loading-active {
 }
 
 .service-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 15px;
-  width: 400px;
+  gap: 12px;
+  width: 360px;
   max-width: 100%;
-  min-height: 250px;
-  padding: 25px;
-  border-radius: 25px;
-  background: rgba(11, 46, 70, 0.4);
+  min-height: 0;
+  padding: 28px;
 }
 
 .service-card__header {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 25px;
+  gap: 12px;
   width: 100%;
 }
 
@@ -1445,28 +1467,30 @@ body.vaib-loading-active {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 60px;
-  height: 60px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
 }
 
 .service-card__title {
   margin: 0;
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 24px;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 19px;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #f0f0f0;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
 }
 
 .service-card__description {
   margin: 0;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-  text-align: justify;
-  text-transform: capitalize;
-  color: #f0f0f0;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+  color: rgba(240, 240, 240, 0.92);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
 }
 
 /* ── Footer ── */
@@ -1477,7 +1501,7 @@ body.vaib-loading-active {
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding: 50px clamp(16px, 5vw, 80px) 0;
+  padding: 0 clamp(16px, 5vw, 80px);
 }
 
 .site-footer__main {
@@ -1485,7 +1509,8 @@ body.vaib-loading-active {
   flex-direction: column;
   align-items: center;
   gap: 25px;
-  padding: 10px;
+  padding: 50px 10px 10px;
+  border-top: 1px solid rgba(240, 240, 240, 0.15);
 }
 
 .site-footer__heading {
@@ -1527,7 +1552,25 @@ body.vaib-loading-active {
   color: #f0f0f0;
 }
 
+.site-footer__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.site-footer__logo-image {
+  display: block;
+  width: clamp(120px, 14vw, 200px);
+  height: auto;
+  max-height: 80px;
+  aspect-ratio: 120 / 48;
+  object-fit: contain;
+}
+
 .site-footer__bar {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: row;
   justify-content: space-between;

@@ -3,6 +3,7 @@ import { BackToTopButton } from "@/components/back-to-top-button";
 import { ContactSection } from "@/components/contact-section";
 import { FeaturedWorkSection } from "@/components/featured-work-section";
 import { HeroSection } from "@/components/hero-section";
+import { HomeAmbientRegion } from "@/components/home-ambient-region";
 import { HomeGlows } from "@/components/home-glows";
 import { ServicesSection } from "@/components/services-section";
 import { ShowReelsSection } from "@/components/show-reels-section";
@@ -21,8 +22,10 @@ export default function Home() {
         <TrustedBySection />
         <VisualEcosystemSection />
         <ContactSection />
-        <ServicesSection />
-        <SiteFooter />
+        <HomeAmbientRegion>
+          <ServicesSection />
+          <SiteFooter />
+        </HomeAmbientRegion>
         <BackToTopButton />
       </main>
     </ShowReelsPlayerProvider>

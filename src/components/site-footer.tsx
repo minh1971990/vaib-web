@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { interBody } from "@/lib/fonts";
 import { SocialLinks } from "./social-links";
 
@@ -5,6 +6,16 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer__main">
+        <Link href="/" className="site-footer__logo" aria-label="VAIB home">
+          <img
+            src="/vaib-logo.svg"
+            alt="VAIB"
+            width={200}
+            height={80}
+            className="site-footer__logo-image"
+          />
+        </Link>
+
         <h3 className={`site-footer__heading ${interBody.className}`}>Head Office</h3>
 
         <div className="site-footer__contacts">
