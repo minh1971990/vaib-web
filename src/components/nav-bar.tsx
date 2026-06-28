@@ -3,7 +3,7 @@ import { interNav } from "@/lib/fonts";
 
 const leftLinks = [
   { label: "Home", href: "/" },
-  { label: "Projects", href: "/#projects" },
+  { label: "Projects", href: "/projects" },
   { label: "Services", href: "/#services" },
 ] as const;
 

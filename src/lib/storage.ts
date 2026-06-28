@@ -39,6 +39,9 @@ export const STORAGE_PATHS = {
     team: {
       hero: "team/hero.jpg",
     },
+    projects: {
+      hero: "projects/hero.jpg",
+    },
   },
 } as const;
 

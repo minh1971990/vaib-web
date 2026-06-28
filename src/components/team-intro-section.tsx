@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useCallback, useState } from "react";
 import { teamSlideImages } from "@/data/team-slides";
-import { HomeAmbientRegion } from "@/components/home-ambient-region";
 import { CarouselControls } from "@/components/carousel-controls";
 import { inter, interBody } from "@/lib/fonts";
 
@@ -25,11 +24,10 @@ export function TeamIntroSection() {
   }, [slideCount]);
 
   return (
-    <HomeAmbientRegion>
-      <section
-        className="home-section team-intro"
-        aria-labelledby="team-intro-heading"
-      >
+    <section
+      className="home-section team-intro"
+      aria-labelledby="team-intro-heading"
+    >
         <div className="team-intro__stage">
           <div className="team-intro__copy">
             <div className="ecosystem-carousel__card">
@@ -92,6 +90,5 @@ export function TeamIntroSection() {
           </div>
         </div>
       </section>
-    </HomeAmbientRegion>
   );
 }

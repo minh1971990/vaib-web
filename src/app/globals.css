@@ -303,14 +303,15 @@ body.vaib-loading-active {
 
 /* ── Team page ── */
 
-.team-page {
+.team-page,
+.projects-page {
   position: relative;
   overflow-x: clip;
   min-height: 100dvh;
   background: #000;
 }
 
-.team-hero {
+.page-hero {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -325,24 +326,24 @@ body.vaib-loading-active {
   isolation: isolate;
 }
 
-.team-hero__media {
+.page-hero__media {
   position: absolute;
   inset: 0;
   z-index: 0;
 }
 
-.team-hero__image {
+.page-hero__image {
   object-fit: cover;
-  object-position: 58% center;
+  object-position: center;
 }
 
-.team-hero__gradient {
+.page-hero__gradient {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%);
 }
 
-.team-hero__content {
+.page-hero__content {
   position: relative;
   z-index: 1;
   display: flex;
@@ -351,8 +352,7 @@ body.vaib-loading-active {
   gap: 30px;
 }
 
-.team-hero__title {
-  width: 156px;
+.page-hero__title {
   margin: 0;
   font-size: 36px;
   line-height: 47px;
@@ -364,7 +364,7 @@ body.vaib-loading-active {
 
 .team-intro {
   gap: 0;
-  padding-block: 60px 80px;
+  padding-block: 40px 20px;
 }
 
 .team-intro__stage {
@@ -459,6 +459,452 @@ body.vaib-loading-active {
   }
 }
 
+.team-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.team-content__glows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.team-content__glow--1 {
+  width: 730px;
+  height: 730px;
+  left: -387px;
+  top: 80px;
+  opacity: 0.18;
+}
+
+.team-content__glow--2 {
+  width: 234px;
+  height: 234px;
+  right: 8%;
+  top: 28%;
+  opacity: 0.18;
+  filter: blur(82.9px);
+}
+
+.team-content__glow--3 {
+  width: 730px;
+  height: 730px;
+  right: -200px;
+  left: auto;
+  top: 52%;
+  opacity: 0.18;
+}
+
+.team-content__glow--4 {
+  width: 730px;
+  height: 730px;
+  left: -387px;
+  top: 78%;
+  opacity: 0.12;
+}
+
+.team-content > *:not(.team-content__glows) {
+  position: relative;
+  z-index: 1;
+}
+
+.team-section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 388px;
+  text-align: center;
+}
+
+.team-section-heading--wide {
+  max-width: 980px;
+}
+
+.team-section-heading__subtitle {
+  margin: 0;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 140%;
+  color: #f0f0f0;
+}
+
+/* ── Core Team ── */
+
+.team-core {
+  gap: 25px;
+  padding-block: 0;
+}
+
+.team-core__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1035px;
+  margin-inline: auto;
+  padding: 10px;
+  list-style: none;
+}
+
+.team-member-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.team-member-card:hover {
+  background: linear-gradient(
+    161.57deg,
+    rgba(5, 5, 5, 0.36) 49.96%,
+    rgba(0, 240, 255, 0.36) 98.67%
+  );
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.15);
+}
+
+.team-member-card__photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 285 / 350;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #c9c9c9;
+}
+
+.team-member-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.team-member-card__name {
+  margin: 0;
+  font-size: 20px;
+  line-height: 24px;
+  text-transform: capitalize;
+  color: #f0f0f0;
+  transition: color 0.25s ease;
+}
+
+.team-member-card__role {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 140%;
+  text-transform: capitalize;
+  color: #f0f0f0;
+  transition: color 0.25s ease;
+}
+
+.team-member-card__bio {
+  margin: 0;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 140%;
+  text-align: justify;
+  color: #f0f0f0;
+}
+
+.team-member-card:hover .team-member-card__name,
+.team-member-card:hover .team-member-card__role {
+  color: #00f0ff;
+}
+
+/* ── Careers ── */
+
+.team-careers {
+  gap: 30px;
+  padding-block: 0;
+}
+
+.team-careers__title {
+  margin: 0;
+  width: 100%;
+  font-size: 36px;
+  line-height: 47px;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.team-careers__highlights {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.team-careers__photo-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(520px, 100%);
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.team-careers__photo-ring:hover {
+  background: linear-gradient(
+    161.57deg,
+    rgba(5, 5, 5, 0.36) 49.96%,
+    rgba(0, 240, 255, 0.36) 98.67%
+  );
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.15);
+}
+
+.team-careers__photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.team-careers__highlight-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.team-benefit-card {
+  gap: 25px;
+  width: 100%;
+  min-height: 0;
+  padding: 25px;
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(17, 33, 33, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.team-benefit-card:hover,
+.team-benefit-card--accent:hover,
+.team-benefit-card--blue:hover,
+.team-benefit-card--dark:hover {
+  background: linear-gradient(
+    161.57deg,
+    rgba(5, 5, 5, 0.36) 49.96%,
+    rgba(0, 240, 255, 0.36) 98.67%
+  );
+  border-color: rgba(0, 240, 255, 0.35);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.15);
+}
+
+.team-benefit-card--accent {
+  background: linear-gradient(
+    155.92deg,
+    rgba(17, 33, 33, 0.4) 50%,
+    rgba(0, 240, 255, 0.4) 98.08%
+  );
+}
+
+.team-benefit-card--blue {
+  background: rgba(11, 46, 70, 0.4);
+}
+
+.team-benefit-card--dark {
+  background: rgba(17, 33, 33, 0.4);
+}
+
+.team-benefit-card--tall {
+  min-height: 350px;
+  justify-content: space-between;
+}
+
+.team-benefit-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  color: #f0f0f0;
+  transition: color 0.25s ease;
+}
+
+.team-benefit-card:hover .team-benefit-card__icon {
+  color: #00f0ff;
+}
+
+.team-benefit-card__text {
+  margin: 0;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 140%;
+  text-align: justify;
+  color: #f0f0f0;
+}
+
+.team-careers__fit {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.team-careers__fit-label {
+  margin: 0;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 140%;
+  color: #f0f0f0;
+}
+
+.team-careers__fit-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ── Jobs ── */
+
+.team-jobs {
+  gap: 30px;
+  padding-block: 0 40px;
+}
+
+.team-jobs__title {
+  margin: 0;
+  width: 100%;
+  font-size: 36px;
+  line-height: 47px;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.team-jobs__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.team-job-card {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  gap: 15px;
+  border-radius: 40px;
+  transition: background 0.25s ease;
+}
+
+.team-job-card:hover {
+  background: linear-gradient(
+    132.44deg,
+    rgba(5, 5, 5, 0.25) 50.06%,
+    rgba(0, 240, 255, 0.25) 100%
+  );
+}
+
+.team-job-card:hover .project-card__title {
+  color: #00f0ff;
+}
+
+.team-job-card:hover .project-card__link {
+  color: #00f0ff;
+}
+
+.team-job-card__meta {
+  padding-inline: 10px;
+  gap: 10px;
+}
+
+.team-job-card .project-card__title {
+  font-size: 20px;
+  line-height: 24px;
+  text-transform: capitalize;
+}
+
+.team-job-card__description {
+  margin: 0;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  text-align: justify;
+  color: rgba(240, 240, 240, 0.7);
+}
+
+.team-jobs__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 200px;
+  height: 48px;
+  margin-inline: auto;
+  padding: 10px;
+  border: 1px solid #141414;
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 19px;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.team-jobs__more:hover {
+  border-color: rgba(0, 240, 255, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.team-jobs__more svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 1100px) {
+  .team-core__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .team-careers__highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .team-careers__highlight-cards,
+  .team-careers__fit-cards,
+  .team-jobs__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .team-core__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-content {
+    gap: 40px;
+  }
+}
+
 .home-glows {
   position: absolute;
   inset: 0;
@@ -545,6 +991,11 @@ body.vaib-loading-active {
   padding: 70px clamp(16px, 5vw, 80px);
 }
 
+.team-content .home-section {
+  gap: 25px;
+  padding-block: 20px;
+}
+
 /* Frame 38 — section heading wrapper */
 .section-title-frame {
   display: flex;
@@ -570,6 +1021,10 @@ body.vaib-loading-active {
 
 .section-title-frame--trusted-by {
   width: 287px;
+}
+
+.section-title-frame--team-core {
+  width: 388px;
 }
 
 .section-title {

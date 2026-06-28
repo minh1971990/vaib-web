@@ -33,6 +33,13 @@ export const siteMedia = {
       "/team-hero.jpg",
     ),
   },
+  projects: {
+    hero: getPublicMediaUrl(
+      STORAGE_BUCKETS.images,
+      STORAGE_PATHS.images.projects.hero,
+      "https://abpttmpthiixkrplolov.supabase.co/storage/v1/object/public/images/projects/hero.jpg",
+    ),
+  },
   contact: {
     background: getPublicMediaUrl(
       STORAGE_BUCKETS.images,
