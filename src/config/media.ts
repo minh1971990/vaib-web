@@ -26,6 +26,13 @@ export const siteMedia = {
       "https://abpttmpthiixkrplolov.supabase.co/storage/v1/object/public/images/homepage/see-more.jpg",
     ),
   },
+  team: {
+    hero: getPublicMediaUrl(
+      STORAGE_BUCKETS.images,
+      STORAGE_PATHS.images.team.hero,
+      "/team-hero.jpg",
+    ),
+  },
   contact: {
     background: getPublicMediaUrl(
       STORAGE_BUCKETS.images,

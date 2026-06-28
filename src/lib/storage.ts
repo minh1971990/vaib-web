@@ -36,6 +36,9 @@ export const STORAGE_PATHS = {
       slide4: "ecosystem/slide-4.jpg",
       slide5: "ecosystem/slide-5.jpg",
     },
+    team: {
+      hero: "team/hero.jpg",
+    },
   },
 } as const;
 
