@@ -33,13 +33,13 @@ export const mockProjectSimplePureVibe: ProjectBlog = {
   content: [
     {
       type: "image",
-      path: blogImages.closeup,
-      alt: "Closeup Pure Vibe — Simple x Duong Domic campaign still",
+      path: blogImages.gallery1,
+      alt: "Simple x Duong Domic Pure Vibe — campaign still 1",
     },
     {
       type: "image",
-      path: blogImages.oishi,
-      alt: "Oishi Snack Bí Đỏ — campaign still",
+      path: blogImages.gallery2,
+      alt: "Simple x Duong Domic Pure Vibe — campaign still 2",
     },
   ],
 };

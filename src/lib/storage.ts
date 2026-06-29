@@ -48,8 +48,8 @@ export const STORAGE_PATHS = {
     projectBlogs: {
       simplePureVibe: {
         cover: "project-blogs/simple-x-duong-domic-pure-vibe/cover.jpg",
-        closeup: "project-blogs/simple-x-duong-domic-pure-vibe/closeup.jpg",
-        oishi: "project-blogs/simple-x-duong-domic-pure-vibe/oishi.jpg",
+        gallery1: "project-blogs/simple-x-duong-domic-pure-vibe/gallery-1.jpg",
+        gallery2: "project-blogs/simple-x-duong-domic-pure-vibe/gallery-2.jpg",
       },
       yamaha: {
         cover: "project-blogs/yamaha/cover.jpg",

@@ -60,13 +60,13 @@ export const siteMedia = {
         STORAGE_BUCKETS.images,
         STORAGE_PATHS.images.projectBlogs.simplePureVibe.cover,
       ),
-      closeup: getPublicMediaUrl(
+      gallery1: getPublicMediaUrl(
         STORAGE_BUCKETS.images,
-        STORAGE_PATHS.images.projectBlogs.simplePureVibe.closeup,
+        STORAGE_PATHS.images.projectBlogs.simplePureVibe.gallery1,
       ),
-      oishi: getPublicMediaUrl(
+      gallery2: getPublicMediaUrl(
         STORAGE_BUCKETS.images,
-        STORAGE_PATHS.images.projectBlogs.simplePureVibe.oishi,
+        STORAGE_PATHS.images.projectBlogs.simplePureVibe.gallery2,
       ),
     },
   },
