@@ -10,7 +10,7 @@ const leftLinks = [
 const rightLinks = [
   { label: "About Us", href: "/#about" },
   { label: "Team", href: "/team" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 type NavBarProps = {

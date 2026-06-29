@@ -42,6 +42,9 @@ export const STORAGE_PATHS = {
     projects: {
       hero: "projects/hero.jpg",
     },
+    contact: {
+      hero: "contact/hero.jpg",
+    },
     projectBlogs: {
       simplePureVibe: {
         cover: "project-blogs/simple-x-duong-domic-pure-vibe/cover.jpg",

@@ -71,6 +71,10 @@ export const siteMedia = {
     },
   },
   contact: {
+    hero: getPublicMediaUrl(
+      STORAGE_BUCKETS.images,
+      STORAGE_PATHS.images.contact.hero,
+    ),
     background: getPublicMediaUrl(
       STORAGE_BUCKETS.images,
       STORAGE_PATHS.images.ecosystem.slide4,
