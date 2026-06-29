@@ -4,47 +4,76 @@ import {
   STORAGE_PATHS,
 } from "@/lib/storage";
 
-/**
- * Resolved media URLs for the site.
- * Uses Supabase when env vars are set; otherwise falls back to /public assets.
- */
+/** Resolved media URLs from Supabase Storage (`images` bucket). */
 export const siteMedia = {
   homepage: {
     hero: getPublicMediaUrl(
       STORAGE_BUCKETS.images,
       STORAGE_PATHS.images.homepage.hero,
-      "/homepage-bg.jpeg",
     ),
     showreelMock1: getPublicMediaUrl(
       STORAGE_BUCKETS.images,
       STORAGE_PATHS.images.homepage.showreelMock1,
-      "/showreel-mock1.jpeg",
     ),
     seeMore: getPublicMediaUrl(
       STORAGE_BUCKETS.images,
       STORAGE_PATHS.images.homepage.seeMore,
-      "https://abpttmpthiixkrplolov.supabase.co/storage/v1/object/public/images/homepage/see-more.jpg",
     ),
   },
   team: {
     hero: getPublicMediaUrl(
       STORAGE_BUCKETS.images,
       STORAGE_PATHS.images.team.hero,
-      "/team-hero.jpg",
     ),
   },
   projects: {
     hero: getPublicMediaUrl(
       STORAGE_BUCKETS.images,
       STORAGE_PATHS.images.projects.hero,
-      "https://abpttmpthiixkrplolov.supabase.co/storage/v1/object/public/images/projects/hero.jpg",
     ),
+  },
+  featuredWork: {
+    yamaha: getPublicMediaUrl(
+      STORAGE_BUCKETS.images,
+      STORAGE_PATHS.images.featuredWork.yamaha,
+    ),
+    heineken: getPublicMediaUrl(
+      STORAGE_BUCKETS.images,
+      STORAGE_PATHS.images.featuredWork.heineken,
+    ),
+    oishi: getPublicMediaUrl(
+      STORAGE_BUCKETS.images,
+      STORAGE_PATHS.images.featuredWork.oishi,
+    ),
+    muji: getPublicMediaUrl(
+      STORAGE_BUCKETS.images,
+      STORAGE_PATHS.images.featuredWork.muji,
+    ),
+    simple: getPublicMediaUrl(
+      STORAGE_BUCKETS.images,
+      STORAGE_PATHS.images.featuredWork.simple,
+    ),
+  },
+  projectBlogs: {
+    simplePureVibe: {
+      cover: getPublicMediaUrl(
+        STORAGE_BUCKETS.images,
+        STORAGE_PATHS.images.projectBlogs.simplePureVibe.cover,
+      ),
+      closeup: getPublicMediaUrl(
+        STORAGE_BUCKETS.images,
+        STORAGE_PATHS.images.projectBlogs.simplePureVibe.closeup,
+      ),
+      oishi: getPublicMediaUrl(
+        STORAGE_BUCKETS.images,
+        STORAGE_PATHS.images.projectBlogs.simplePureVibe.oishi,
+      ),
+    },
   },
   contact: {
     background: getPublicMediaUrl(
       STORAGE_BUCKETS.images,
       STORAGE_PATHS.images.ecosystem.slide4,
-      "https://abpttmpthiixkrplolov.supabase.co/storage/v1/object/public/images/ecosystem/slide-4.jpg",
     ),
   },
   brandLogos: [
@@ -53,7 +82,6 @@ export const siteMedia = {
       src: getPublicMediaUrl(
         STORAGE_BUCKETS.images,
         STORAGE_PATHS.images.brandLogos.oishi,
-        "/brand-logo/logo oishi.png",
       ),
     },
     {
@@ -61,7 +89,6 @@ export const siteMedia = {
       src: getPublicMediaUrl(
         STORAGE_BUCKETS.images,
         STORAGE_PATHS.images.brandLogos.yamaha,
-        "/brand-logo/logo yamaha.png",
       ),
     },
     {
@@ -69,7 +96,6 @@ export const siteMedia = {
       src: getPublicMediaUrl(
         STORAGE_BUCKETS.images,
         STORAGE_PATHS.images.brandLogos.heineken,
-        "/brand-logo/logo heniken.png",
       ),
     },
     {
@@ -77,7 +103,6 @@ export const siteMedia = {
       src: getPublicMediaUrl(
         STORAGE_BUCKETS.images,
         STORAGE_PATHS.images.brandLogos.muji,
-        "/brand-logo/logo muji.png",
       ),
     },
     {
@@ -85,7 +110,6 @@ export const siteMedia = {
       src: getPublicMediaUrl(
         STORAGE_BUCKETS.images,
         STORAGE_PATHS.images.brandLogos.sample,
-        "/brand-logo/logo sample.png",
       ),
     },
   ],

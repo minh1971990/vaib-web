@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { siteMedia } from "@/config/media";
 import { showReelDefinitions } from "@/data/showreels";
 import {
   getBunnyStreamThumbnailUrl,
@@ -12,26 +13,26 @@ export type ShowReel = {
   id: string;
   label: string;
   bunnyVideoId: string | null;
-  localSrc: string;
-  posterUrl: string | null;
+  posterUrl: string;
 };
 
 export function useShowReelVideos(): ShowReel[] {
   return useMemo(() => {
     const bunnyIds = getBunnyVideoIds();
     const useBunny = isBunnyStreamConfigured();
+    const fallbackPoster = siteMedia.homepage.showreelMock1;
 
     return showReelDefinitions.map((reel, index) => {
       const bunnyVideoId = useBunny ? (bunnyIds[index] ?? null) : null;
+      const bunnyPoster = bunnyVideoId
+        ? getBunnyStreamThumbnailUrl(bunnyVideoId)
+        : null;
 
       return {
         id: reel.id,
         label: reel.label,
         bunnyVideoId,
-        localSrc: `/videos/${reel.localFile}`,
-        posterUrl: bunnyVideoId
-          ? getBunnyStreamThumbnailUrl(bunnyVideoId)
-          : null,
+        posterUrl: bunnyPoster ?? fallbackPoster,
       };
     });
   }, []);

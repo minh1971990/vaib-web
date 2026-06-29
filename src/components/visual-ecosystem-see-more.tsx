@@ -1,10 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
+import { siteMedia } from "@/config/media";
 import { interBody } from "@/lib/fonts";
-
-const SEE_MORE_BACKGROUND_URL =
-  "https://abpttmpthiixkrplolov.supabase.co/storage/v1/object/public/images/homepage/see-more.jpg";
 
 const introParagraphs = [
   <>
@@ -42,7 +40,7 @@ export function VisualEcosystemSeeMore() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="ecosystem-intro-panel__photo"
-            src={SEE_MORE_BACKGROUND_URL}
+            src={siteMedia.homepage.seeMore}
             alt=""
             decoding="async"
           />

@@ -42,19 +42,55 @@ export const STORAGE_PATHS = {
     projects: {
       hero: "projects/hero.jpg",
     },
+    projectBlogs: {
+      simplePureVibe: {
+        cover: "project-blogs/simple-x-duong-domic-pure-vibe/cover.jpg",
+        closeup: "project-blogs/simple-x-duong-domic-pure-vibe/closeup.jpg",
+        oishi: "project-blogs/simple-x-duong-domic-pure-vibe/oishi.jpg",
+      },
+      yamaha: {
+        cover: "project-blogs/yamaha/cover.jpg",
+        gallery1: "project-blogs/yamaha/gallery-1.jpg",
+        gallery2: "project-blogs/yamaha/gallery-2.jpg",
+      },
+      heineken: {
+        cover: "project-blogs/heineken/cover.jpg",
+        gallery1: "project-blogs/heineken/gallery-1.jpg",
+        gallery2: "project-blogs/heineken/gallery-2.jpg",
+      },
+      oishi: {
+        cover: "project-blogs/oishi/cover.jpg",
+        gallery1: "project-blogs/oishi/gallery-1.jpg",
+        gallery2: "project-blogs/oishi/gallery-2.jpg",
+      },
+      muji: {
+        cover: "project-blogs/muji/cover.jpg",
+        gallery1: "project-blogs/muji/gallery-1.jpg",
+        gallery2: "project-blogs/muji/gallery-2.jpg",
+      },
+    },
   },
 } as const;
+
+const SIMPLE_PURE_VIBE_BLOG = STORAGE_PATHS.images.projectBlogs.simplePureVibe;
+
+export function getProjectBlogStoragePath(slug: string, filename: string): string {
+  return `project-blogs/${slug}/${filename}`;
+}
+
+export { SIMPLE_PURE_VIBE_BLOG };
 
 export function getPublicMediaUrl(
   bucket: StorageBucket,
   storagePath: string,
-  localFallback?: string,
   cacheKey?: string,
 ): string {
   const env = getSupabasePublicEnv();
 
   if (!env) {
-    return localFallback ?? `/${storagePath}`;
+    throw new Error(
+      "Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL to resolve media URLs.",
+    );
   }
 
   const normalizedPath = storagePath.replace(/^\/+/, "");

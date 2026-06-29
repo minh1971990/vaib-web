@@ -39,9 +39,6 @@ yarn-error.log*
 # supabase migrations (applied via dashboard / CLI, not committed)
 supabase/migrations/
 
-# Local showreel videos (hosted on Bunny Stream — do not commit)
-/public/videos/
-
 # vercel
 .vercel
 

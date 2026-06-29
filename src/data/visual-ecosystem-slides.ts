@@ -6,11 +6,7 @@ import {
 
 const ecosystem = STORAGE_PATHS.images.ecosystem;
 
-/** Slide copy + explicit Supabase image path (ecosystem/slide-N.jpg).
- *  Manage files in Dashboard → Storage → images → ecosystem/.
- *  To replace slide-1.jpg: delete the old file first, then upload the new one
- *  with that exact name (renaming onto an existing name can show a cached copy).
- */
+/** Slide copy + Supabase image path (ecosystem/slide-N.jpg). */
 const visualEcosystemSlideData = [
   {
     id: "cyclorama",
@@ -19,7 +15,6 @@ const visualEcosystemSlideData = [
     title: "Bridging the Gap Between Vision & Reality",
     description:
       "VAIB là hệ sinh thái sản xuất hình ảnh trọn gói. Chúng tôi kết hợp sức mạnh của Hạ tầng Studio, Đội ngũ Mỹ thuật In-house và Mạng lưới Đạo diễn hàng đầu để hiện thực hóa tầm nhìn thương hiệu của bạn.",
-    localFallback: "/homepage-bg.jpeg",
   },
   {
     id: "studio-a",
@@ -28,7 +23,6 @@ const visualEcosystemSlideData = [
     title: "Professional Studio Complex",
     description:
       "Hệ thống 5 studio chuyên nghiệp với trần cao, ánh sáng đa dạng và không gian linh hoạt cho mọi định dạng sản xuất.",
-    localFallback: "/showreel-mock1.jpeg",
   },
   {
     id: "lighting",
@@ -37,7 +31,6 @@ const visualEcosystemSlideData = [
     title: "Precision Lighting Infrastructure",
     description:
       "Hạ tầng ánh sáng chuẩn quốc tế, hỗ trợ quay phim, chụp ảnh và sản xuất nội dung thương hiệu.",
-    localFallback: "/homepage-bg.jpeg",
   },
   {
     id: "artistry",
@@ -46,7 +39,6 @@ const visualEcosystemSlideData = [
     title: "In-house Artistry Team",
     description:
       "Đội ngũ mỹ thuật in-house đồng hành từ concept đến set design, đảm bảo tính thẩm mỹ và nhất quán thương hiệu.",
-    localFallback: "/showreel-mock1.jpeg",
   },
   {
     id: "solutions",
@@ -55,7 +47,6 @@ const visualEcosystemSlideData = [
     title: "End-to-end Production Solutions",
     description:
       "Giải pháp sản xuất trọn gói cho TVC, OOH, digital campaign và event production.",
-    localFallback: "/homepage-bg.jpeg",
   },
 ] as const;
 
@@ -65,9 +56,5 @@ export const visualEcosystemSlides = visualEcosystemSlideData.map((slide) => ({
   title: slide.title,
   description: slide.description,
   imagePath: slide.imagePath,
-  poster: getPublicMediaUrl(
-    STORAGE_BUCKETS.images,
-    slide.imagePath,
-    slide.localFallback,
-  ),
+  poster: getPublicMediaUrl(STORAGE_BUCKETS.images, slide.imagePath),
 }));

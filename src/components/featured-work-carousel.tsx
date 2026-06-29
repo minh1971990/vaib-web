@@ -1,29 +1,47 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { displayFont, interBody } from "@/lib/fonts";
+import type { ProjectBlogListItem } from "@/types/project-blog";
 import { CarouselControls } from "./carousel-controls";
-import { PlaceholderImage } from "./placeholder-image";
 
-const projects = [
-  { id: "yamaha", title: "Project Yamaha" },
-  { id: "heineken", title: "Project Heineken" },
-  { id: "oishi", title: "Project Oishi" },
-  { id: "muji", title: "Project Muji" },
-  { id: "simple", title: "Project Simple" },
-] as const;
+type FeaturedWorkCarouselProps = {
+  projects: ProjectBlogListItem[];
+};
 
 function mod(index: number, length: number) {
   return ((index % length) + length) % length;
 }
 
+function FeaturedWorkImage({
+  src,
+  sizes,
+  priority = false,
+}: {
+  src: string;
+  sizes: string;
+  priority?: boolean;
+}) {
+  return (
+    <Image
+      src={src}
+      alt=""
+      fill
+      sizes={sizes}
+      priority={priority}
+      className="object-cover"
+    />
+  );
+}
+
 function ProjectMeta({
-  title,
+  project,
   active,
   large,
 }: {
-  title: string;
+  project: ProjectBlogListItem;
   active: boolean;
   large?: boolean;
 }) {
@@ -32,7 +50,7 @@ function ProjectMeta({
       <p
         className={`project-card__title ${displayFont.className}${active ? " project-card__title--active" : ""}`}
       >
-        {title}
+        {project.title}
       </p>
       <div className={`project-card__footer ${interBody.className}`}>
         <div className="project-card__info">
@@ -40,7 +58,7 @@ function ProjectMeta({
           <span className="project-card__divider" />
         </div>
         <Link
-          href="#"
+          href={`/projects/${project.slug}`}
           className={`project-card__link${active ? " project-card__link--active" : ""}`}
         >
           Chi tiết
@@ -59,7 +77,7 @@ function ProjectMeta({
   );
 }
 
-export function FeaturedWorkCarousel() {
+export function FeaturedWorkCarousel({ projects }: FeaturedWorkCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const slideCount = projects.length;
   const featured = projects[activeIndex];
@@ -74,13 +92,17 @@ export function FeaturedWorkCarousel() {
     setActiveIndex((current) => mod(current + 1, slideCount));
   }, [slideCount]);
 
+  if (!featured) {
+    return null;
+  }
+
   return (
     <div className="featured-work__grid">
       <article className="project-card project-card--featured">
         <div className="project-card__image project-card__image--featured">
-          <PlaceholderImage sizes="550px" />
+          <FeaturedWorkImage src={featured.image} sizes="550px" priority />
           <div className="project-card__image-gradient" />
-          <ProjectMeta title={featured.title} active large />
+          <ProjectMeta project={featured} active large />
         </div>
       </article>
 
@@ -89,9 +111,9 @@ export function FeaturedWorkCarousel() {
           {compactProjects.map((project) => (
             <article key={project.id} className="project-card project-card--compact">
               <div className="project-card__image project-card__image--compact">
-                <PlaceholderImage sizes="400px" />
+                <FeaturedWorkImage src={project.image} sizes="400px" />
               </div>
-              <ProjectMeta title={project.title} active={false} />
+              <ProjectMeta project={project} active={false} />
             </article>
           ))}
         </div>

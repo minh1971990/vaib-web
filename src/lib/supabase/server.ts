@@ -30,3 +30,12 @@ export async function createClient() {
     },
   });
 }
+
+/** Returns null when env vars are missing — use for optional Supabase reads. */
+export async function createClientIfConfigured() {
+  if (!getSupabasePublicEnv()) {
+    return null;
+  }
+
+  return createClient();
+}

@@ -35,7 +35,6 @@ export function ShowReelsCarousel() {
   const [streamRequest, setStreamRequest] = useState<StreamRequest | null>(
     null,
   );
-  const activeVideoRef = useRef<HTMLVideoElement>(null);
   const activeBunnyRef = useRef<ShowReelBunnyPlayerHandle>(null);
   const playAfterIndexChangeRef = useRef(false);
   const slideCount = reels.length;
@@ -57,41 +56,22 @@ export function ShowReelsCarousel() {
   }, []);
 
   const playActiveVideo = useCallback(async () => {
-    if (useBunnyPlayer) {
-      activeBunnyRef.current?.play();
-      return true;
-    }
-
-    const video = activeVideoRef.current;
-    if (!video) return false;
-
-    video.currentTime = 0;
-
-    try {
-      await video.play();
-      setIsPlaying(true);
-      setReelPlaying(true);
-      return true;
-    } catch {
-      setIsPlaying(false);
-      setReelPlaying(false);
+    if (!useBunnyPlayer) {
       return false;
     }
-  }, [useBunnyPlayer, setReelPlaying]);
+
+    activeBunnyRef.current?.play();
+    return true;
+  }, [useBunnyPlayer]);
 
   const pauseActiveVideo = useCallback(() => {
-    if (useBunnyPlayer) {
-      activeBunnyRef.current?.pause();
+    if (!useBunnyPlayer) {
       setIsPlaying(false);
       setReelPlaying(false);
       return;
     }
 
-    const video = activeVideoRef.current;
-    if (!video) return;
-
-    video.pause();
-    video.currentTime = 0;
+    activeBunnyRef.current?.pause();
     setIsPlaying(false);
     setReelPlaying(false);
   }, [useBunnyPlayer, setReelPlaying]);
@@ -155,12 +135,6 @@ export function ShowReelsCarousel() {
     advanceToNext();
   }, [isAutoplaySession, advanceToNext]);
 
-  const primeVideoFrame = useCallback((video: HTMLVideoElement) => {
-    if (video.currentTime < 0.05) {
-      video.currentTime = 0.05;
-    }
-  }, []);
-
   const toggleMute = useCallback((event: React.MouseEvent) => {
     event.stopPropagation();
     setIsMuted((current) => !current);
@@ -173,11 +147,6 @@ export function ShowReelsCarousel() {
   }, [isInView, releaseStream]);
 
   useEffect(() => {
-    const video = activeVideoRef.current;
-    if (video) {
-      video.muted = isMuted;
-    }
-
     activeBunnyRef.current?.setMuted(isMuted);
   }, [isMuted, activeIndex, isPlaying]);
 
@@ -247,7 +216,7 @@ export function ShowReelsCarousel() {
           const variant = variants[position];
           const isActive = variant === "active";
           const showPoster =
-            reel.posterUrl && (!isActive || !shouldShowStream || !reel.bunnyVideoId);
+            !isActive || !shouldShowStream || !reel.bunnyVideoId;
 
           return (
             <article
@@ -271,45 +240,14 @@ export function ShowReelsCarousel() {
                   onPause={handleVideoPause}
                   onEnded={handleVideoEnded}
                 />
-              ) : isActive && !reel.bunnyVideoId ? (
-                <video
-                  ref={activeVideoRef}
-                  key={reel.localSrc}
-                  className="show-reels__video"
-                  src={reel.localSrc}
-                  playsInline
-                  muted={isMuted}
-                  preload="none"
-                  aria-label={reel.label}
-                  onLoadedData={(event) => {
-                    primeVideoFrame(event.currentTarget);
-                  }}
-                  onPlay={handleVideoPlay}
-                  onPause={handleVideoPause}
-                  onEnded={handleVideoEnded}
-                  onClick={handleActiveVideoClick}
-                />
               ) : showPoster ? (
                 <img
-                  src={isInView ? reel.posterUrl! : undefined}
+                  src={isInView ? reel.posterUrl : undefined}
                   alt=""
                   className="show-reels__poster"
                   aria-hidden="true"
                   loading="lazy"
                   decoding="async"
-                />
-              ) : !isActive && !reel.bunnyVideoId ? (
-                <video
-                  key={reel.localSrc}
-                  className="show-reels__video"
-                  src={isInView ? reel.localSrc : undefined}
-                  playsInline
-                  muted
-                  preload="none"
-                  aria-hidden="true"
-                  onLoadedData={(event) => {
-                    primeVideoFrame(event.currentTarget);
-                  }}
                 />
               ) : null}
               <div

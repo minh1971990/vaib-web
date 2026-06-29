@@ -13,10 +13,17 @@ const rightLinks = [
   { label: "Contact", href: "/#contact" },
 ] as const;
 
-export function NavBar() {
+type NavBarProps = {
+  variant?: "overlay" | "static";
+};
+
+export function NavBar({ variant = "overlay" }: NavBarProps) {
+  const positionClass =
+    variant === "static" ? "relative" : "absolute top-0 left-0";
+
   return (
     <header
-      className={`nav-bar absolute top-0 left-0 z-20 flex h-[100px] w-full items-center ${interNav.className}`}
+      className={`nav-bar ${positionClass} z-20 flex h-[100px] w-full items-center ${interNav.className}`}
     >
       <div className="nav-bar__inner">
         <nav className="nav-bar__nav nav-bar__nav--left" aria-label="Primary">
