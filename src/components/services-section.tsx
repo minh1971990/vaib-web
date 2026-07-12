@@ -45,10 +45,18 @@ const services = [
   },
 ] as const;
 
-export function ServicesSection() {
+type ServicesSectionProps = {
+  hideTitle?: boolean;
+};
+
+export function ServicesSection({ hideTitle = false }: ServicesSectionProps) {
   return (
-    <section className="home-section services-section">
-      <h2 className="services-section__title">Services</h2>
+    <section className="home-section services-section" aria-labelledby={hideTitle ? undefined : "services-heading"}>
+      {!hideTitle ? (
+        <h2 id="services-heading" className="services-section__title">
+          Services
+        </h2>
+      ) : null}
 
       <div className="services-section__grid">
         {services.map((service) => (

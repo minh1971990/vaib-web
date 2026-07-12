@@ -6,6 +6,8 @@ export const displayFont = localFont({
   variable: "--font-druk-wide",
   weight: "700",
   display: "swap",
+  adjustFontFallback: "Arial",
+  preload: true,
 });
 
 export const inter = Inter({

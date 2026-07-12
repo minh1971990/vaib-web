@@ -45,6 +45,9 @@ export const STORAGE_PATHS = {
     contact: {
       hero: "contact/hero.jpg",
     },
+    services: {
+      hero: "services/hero.jpg",
+    },
     projectBlogs: {
       simplePureVibe: {
         cover: "project-blogs/simple-x-duong-domic-pure-vibe/cover.jpg",

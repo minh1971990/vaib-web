@@ -80,6 +80,12 @@ export const siteMedia = {
       STORAGE_PATHS.images.ecosystem.slide4,
     ),
   },
+  services: {
+    hero: getPublicMediaUrl(
+      STORAGE_BUCKETS.images,
+      STORAGE_PATHS.images.services.hero,
+    ),
+  },
   brandLogos: [
     {
       alt: "Oishi",
