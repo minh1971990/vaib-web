@@ -2970,6 +2970,26 @@ body.vaib-loading-active {
   opacity: 0.92;
 }
 
+.contact-form-section__submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.contact-form-section__error,
+.contact-form-section__success {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.contact-form-section__error {
+  color: #ff8a8a;
+}
+
+.contact-form-section__success {
+  color: #00f0ff;
+}
+
 .contact-form-section__map-wrap {
   flex: 1;
   min-width: 0;

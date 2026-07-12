@@ -15,13 +15,49 @@ const REQUEST_OPTIONS = [
 const MAP_EMBED_URL =
   "https://maps.google.com/maps?q=PPX6%2BJ4+Tan+Hung,+Ho+Chi+Minh,+Vietnam&z=15&output=embed";
 
-export function ContactFormSection() {
-  const [submitted, setSubmitted] = useState(false);
+type SubmitState = "idle" | "loading" | "success" | "error";
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+export function ContactFormSection() {
+  const [submitState, setSubmitState] = useState<SubmitState>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    setSubmitState("loading");
+    setErrorMessage("");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("name"),
+          phone: formData.get("phone"),
+          email: formData.get("email"),
+          request: formData.get("request"),
+          message: formData.get("message"),
+        }),
+      });
+
+      const result = (await response.json()) as { error?: string };
+
+      if (!response.ok) {
+        throw new Error(result.error ?? "Failed to send message.");
+      }
+
+      setSubmitState("success");
+      form.reset();
+    } catch (error) {
+      setSubmitState("error");
+      setErrorMessage(error instanceof Error ? error.message : "Failed to send message.");
+    }
   }
+
+  const isLoading = submitState === "loading";
+  const isSuccess = submitState === "success";
 
   return (
     <section className="contact-form-section" aria-labelledby="contact-form-heading">
@@ -53,6 +89,7 @@ export function ContactFormSection() {
                 name="name"
                 type="text"
                 required
+                disabled={isLoading}
                 autoComplete="name"
                 placeholder="Họ tên của bạn!"
                 className="contact-form-section__input"
@@ -69,6 +106,7 @@ export function ContactFormSection() {
                   name="phone"
                   type="tel"
                   required
+                  disabled={isLoading}
                   autoComplete="tel"
                   placeholder="+84 123 126 126"
                   className="contact-form-section__input"
@@ -83,6 +121,7 @@ export function ContactFormSection() {
                   name="email"
                   type="email"
                   required
+                  disabled={isLoading}
                   autoComplete="email"
                   placeholder="info@gmail.com"
                   className="contact-form-section__input"
@@ -99,6 +138,7 @@ export function ContactFormSection() {
                   id="contact-request"
                   name="request"
                   required
+                  disabled={isLoading}
                   defaultValue={REQUEST_OPTIONS[0]}
                   className="contact-form-section__select"
                 >
@@ -120,13 +160,26 @@ export function ContactFormSection() {
                 id="contact-message"
                 name="message"
                 rows={5}
+                disabled={isLoading}
                 placeholder="Message"
                 className="contact-form-section__textarea"
               />
             </div>
 
-            <button type="submit" className="contact-form-section__submit">
-              <span>{submitted ? "Sent!" : "Send Us"}</span>
+            {submitState === "error" ? (
+              <p className="contact-form-section__error" role="alert">
+                {errorMessage}
+              </p>
+            ) : null}
+
+            {isSuccess ? (
+              <p className="contact-form-section__success" role="status">
+                Thanks — your message has been sent. We&apos;ll get back to you soon.
+              </p>
+            ) : null}
+
+            <button type="submit" className="contact-form-section__submit" disabled={isLoading}>
+              <span>{isLoading ? "Sending..." : isSuccess ? "Send Another" : "Send Us"}</span>
               <ArrowIcon />
             </button>
           </form>
