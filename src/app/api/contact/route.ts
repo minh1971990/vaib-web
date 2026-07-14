@@ -1,7 +1,12 @@
+import { readFileSync } from "fs";
+import path from "path";
 import { NextResponse } from "next/server";
 import {
+  buildConfirmationEmailHtml,
+  buildConfirmationEmailText,
   buildContactEmailHtml,
   buildContactEmailText,
+  CONTACT_EMAIL_LOGO_CID,
 } from "@/lib/contact-email-template";
 import { getResendClient, getResendEnv } from "@/lib/resend";
 
@@ -31,9 +36,24 @@ function isAllowedFile(file: File) {
     return true;
   }
 
-  // Some browsers leave type empty — fall back to extension.
   const name = file.name.toLowerCase();
   return /\.(pdf|jpe?g|png|webp|gif|doc|docx|ppt|pptx|zip)$/.test(name);
+}
+
+function getLogoAttachment() {
+  try {
+    const logoPath = path.join(process.cwd(), "public", "vaib-logo.png");
+    const content = readFileSync(logoPath);
+    return {
+      filename: "vaib-logo.png",
+      content,
+      contentType: "image/png",
+      contentId: CONTACT_EMAIL_LOGO_CID,
+    };
+  } catch (error) {
+    console.error("[contact] Failed to load VAIB logo for email:", error);
+    return null;
+  }
 }
 
 export async function POST(request: Request) {
@@ -125,19 +145,38 @@ export async function POST(request: Request) {
     attachmentNames: attachments.map((file) => file.filename),
   };
 
+  const logo = getLogoAttachment();
+  const companyAttachments = [...(logo ? [logo] : []), ...attachments];
+  const confirmationAttachments = logo ? [logo] : [];
+
   const { data, error } = await resend.emails.send({
     from: env.fromEmail,
     to: [env.contactToEmail],
     replyTo: email,
-    subject: `VAIB Contact — ${requestType} (${name})`,
+    subject: `New inquiry — ${requestType} (${name})`,
     html: buildContactEmailHtml(emailData),
     text: buildContactEmailText(emailData),
-    attachments: attachments.length > 0 ? attachments : undefined,
+    attachments: companyAttachments.length > 0 ? companyAttachments : undefined,
   });
 
   if (error) {
-    console.error("[contact] Resend error:", error);
+    console.error("[contact] Resend error (company):", error);
     return NextResponse.json({ error: "Failed to send message. Please try again." }, { status: 500 });
+  }
+
+  const { error: confirmationError } = await resend.emails.send({
+    from: env.fromEmail,
+    to: [email],
+    replyTo: env.contactToEmail,
+    subject: "We received your message — VAIB",
+    html: buildConfirmationEmailHtml(emailData),
+    text: buildConfirmationEmailText(emailData),
+    attachments: confirmationAttachments.length > 0 ? confirmationAttachments : undefined,
+  });
+
+  if (confirmationError) {
+    // Inquiry already delivered to VAIB — don't fail the form for confirmation issues.
+    console.error("[contact] Resend error (confirmation):", confirmationError);
   }
 
   return NextResponse.json({ ok: true, id: data?.id });

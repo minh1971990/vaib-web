@@ -273,7 +273,7 @@ export function ContactFormSection() {
 
             {isSuccess ? (
               <div className="contact-form-section__notice contact-form-section__notice--success" role="status">
-                Thanks — your message has been sent. We&apos;ll get back to you soon.
+                Thank you for reaching out. We&apos;ve received your message and sent a confirmation to your email. Our team will get back to you shortly.
               </div>
             ) : null}
 
