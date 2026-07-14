@@ -6,6 +6,7 @@ export type ContactEmailData = {
   email: string;
   request: string;
   message: string;
+  attachmentNames?: string[];
 };
 
 function escapeHtml(value: string) {
@@ -51,6 +52,24 @@ export function buildContactEmailHtml(data: ContactEmailData) {
   const message = escapeHtml(data.message || "No message provided.").replaceAll("\n", "<br />");
   const replyHref = `mailto:${escapeAttr(data.email)}?subject=${encodeURIComponent(`Re: VAIB — ${data.request}`)}`;
   const phoneHref = `tel:${escapeAttr(data.phone.replace(/\s+/g, ""))}`;
+  const attachmentNames = data.attachmentNames ?? [];
+  const attachmentsHtml =
+    attachmentNames.length > 0
+      ? fieldBlock(
+          "Attachments",
+          attachmentNames.map((fileName) => escapeHtml(fileName)).join("<br />"),
+        )
+      : "";
+  const attachmentsBeforeMessage =
+    attachmentNames.length > 0
+      ? `<tr>
+              <td style="padding:0 32px 16px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                  ${attachmentsHtml}
+                </table>
+              </td>
+            </tr>`
+      : "";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -108,6 +127,8 @@ export function buildContactEmailHtml(data: ContactEmailData) {
               </td>
             </tr>
 
+            ${attachmentsBeforeMessage}
+
             <tr>
               <td style="padding:0 32px 28px;">
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:rgba(255,255,255,0.03);border:1px solid ${b.border};border-radius:12px;">
@@ -150,6 +171,11 @@ export function buildContactEmailHtml(data: ContactEmailData) {
 }
 
 export function buildContactEmailText(data: ContactEmailData) {
+  const attachments =
+    data.attachmentNames && data.attachmentNames.length > 0
+      ? ["", "Attachments:", ...data.attachmentNames.map((name) => `- ${name}`)]
+      : [];
+
   return [
     "VAIB — New contact request",
     b.tagline,
@@ -161,6 +187,7 @@ export function buildContactEmailText(data: ContactEmailData) {
     "",
     "Message:",
     data.message || "No message provided.",
+    ...attachments,
     "",
     "—",
     "Sent from vaib.vn/contact",
