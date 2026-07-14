@@ -1,0 +1,26 @@
+/** VAIB brand tokens — shared between email templates and UI reference. */
+export const vaibBrand = {
+  black: "#000000",
+  white: "#ffffff",
+  text: "#f0f0f0",
+  textMuted: "rgba(240, 240, 240, 0.72)",
+  placeholder: "rgba(255, 255, 255, 0.7)",
+  cyan: "#00f0ff",
+  cyanSoft: "rgba(0, 240, 255, 0.18)",
+  teal: "#00b8a9",
+  tealDeep: "#136067",
+  tealBright: "#10b4b0",
+  border: "rgba(255, 255, 255, 0.14)",
+  borderFocus: "rgba(0, 240, 255, 0.55)",
+  surfaceDark: "#080e10",
+  surfaceMid: "#11181a",
+  inputBg: "rgba(255, 255, 255, 0.05)",
+  error: "#ff8a8a",
+  gradientButton: "linear-gradient(87.45deg, #136067 0.44%, #10b4b0 100.47%)",
+  gradientSurface:
+    "linear-gradient(135deg, rgba(8, 14, 16, 0.96) 0%, rgba(4, 8, 10, 0.92) 100%)",
+  radiusSm: "10px",
+  radiusLg: "40px",
+  shadowCyan: "0 2px 5px #00f0ff",
+  tagline: "We Craft Visuals. We Own The Facility.",
+} as const;

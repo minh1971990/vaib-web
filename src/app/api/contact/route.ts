@@ -1,4 +1,8 @@
 import { NextResponse } from "next/server";
+import {
+  buildContactEmailHtml,
+  buildContactEmailText,
+} from "@/lib/contact-email-template";
 import { getResendClient, getResendEnv } from "@/lib/resend";
 
 type ContactPayload = {
@@ -8,15 +12,6 @@ type ContactPayload = {
   request?: string;
   message?: string;
 };
-
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
 
 function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -55,37 +50,15 @@ export async function POST(request: Request) {
   }
 
   const resend = getResendClient();
-  const safeName = escapeHtml(name);
-  const safePhone = escapeHtml(phone);
-  const safeEmail = escapeHtml(email);
-  const safeRequest = escapeHtml(requestType);
-  const safeMessage = escapeHtml(message || "—");
+  const emailData = { name, phone, email, request: requestType, message };
 
   const { data, error } = await resend.emails.send({
     from: env.fromEmail,
     to: [env.contactToEmail],
     replyTo: email,
     subject: `VAIB Contact — ${requestType} (${name})`,
-    html: `
-      <h2>New contact form submission</h2>
-      <p><strong>Name:</strong> ${safeName}</p>
-      <p><strong>Phone:</strong> ${safePhone}</p>
-      <p><strong>Email:</strong> ${safeEmail}</p>
-      <p><strong>Request:</strong> ${safeRequest}</p>
-      <p><strong>Message:</strong></p>
-      <p>${safeMessage.replaceAll("\n", "<br />")}</p>
-    `,
-    text: [
-      "New contact form submission",
-      "",
-      `Name: ${name}`,
-      `Phone: ${phone}`,
-      `Email: ${email}`,
-      `Request: ${requestType}`,
-      "",
-      "Message:",
-      message || "—",
-    ].join("\n"),
+    html: buildContactEmailHtml(emailData),
+    text: buildContactEmailText(emailData),
   });
 
   if (error) {

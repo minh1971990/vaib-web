@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { ContactGlows } from "@/components/contact-glows";
-import { displayFont, interBody } from "@/lib/fonts";
+import { displayFont, inter, interBody } from "@/lib/fonts";
 
 const REQUEST_OPTIONS = [
   "Production Brief",
@@ -167,19 +167,25 @@ export function ContactFormSection() {
             </div>
 
             {submitState === "error" ? (
-              <p className="contact-form-section__error" role="alert">
+              <div className="contact-form-section__notice contact-form-section__notice--error" role="alert">
                 {errorMessage}
-              </p>
+              </div>
             ) : null}
 
             {isSuccess ? (
-              <p className="contact-form-section__success" role="status">
+              <div className="contact-form-section__notice contact-form-section__notice--success" role="status">
                 Thanks — your message has been sent. We&apos;ll get back to you soon.
-              </p>
+              </div>
             ) : null}
 
-            <button type="submit" className="contact-form-section__submit" disabled={isLoading}>
-              <span>{isLoading ? "Sending..." : isSuccess ? "Send Another" : "Send Us"}</span>
+            <button
+              type="submit"
+              className={`showreel-button contact-form-section__submit ${inter.className}`}
+              disabled={isLoading}
+            >
+              <span className="showreel-button__label">
+                {isLoading ? "Sending..." : isSuccess ? "Send Another" : "Send Us"}
+              </span>
               <ArrowIcon />
             </button>
           </form>
@@ -223,7 +229,7 @@ function ChevronDownIcon() {
 
 function ArrowIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <svg className="showreel-button__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
       <path
         d="M4 10H15M15 10L10.5 5.5M15 10L10.5 14.5"
         stroke="currentColor"
