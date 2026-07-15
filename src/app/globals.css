@@ -1951,18 +1951,45 @@ body.vaib-loading-active {
   height: 20px;
 }
 
+/* Fill grid cells (override shared card/service fixed widths) */
+.team-jobs__grid > .team-job-card.project-card--compact {
+  width: 100%;
+  max-width: none;
+  flex-shrink: 1;
+}
+
+.team-careers__highlight-cards > .team-benefit-card.service-card,
+.team-careers__fit-cards > .team-benefit-card.service-card {
+  width: 100%;
+  max-width: none;
+}
+
+/* Narrow desktop+: reverse triangle (1 on top, 2 below) */
+@media (max-width: 1200px) {
+  .team-careers__highlight-cards,
+  .team-careers__fit-cards,
+  .team-jobs__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+  }
+
+  .team-careers__highlight-cards > :first-child,
+  .team-careers__fit-cards > :first-child,
+  .team-jobs__grid > :first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+}
+
 @media (max-width: 1100px) {
   .team-core__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .team-careers__highlights {
-    grid-template-columns: 1fr;
-  }
-
-  .team-careers__highlight-cards,
-  .team-careers__fit-cards,
-  .team-jobs__grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1974,6 +2001,12 @@ body.vaib-loading-active {
 
   .team-content {
     gap: 40px;
+  }
+
+  .team-careers__highlight-cards > :first-child,
+  .team-careers__fit-cards > :first-child,
+  .team-jobs__grid > :first-child {
+    width: min(100%, 340px);
   }
 }
 
