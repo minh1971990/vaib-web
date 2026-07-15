@@ -19,15 +19,20 @@ const rightLinks = [
 /** Same destinations as desktop nav — used in the mobile overlay. */
 const mobileLinks = [...leftLinks, ...rightLinks];
 
-type NavBarProps = {
-  variant?: "overlay" | "static";
-};
-
-export function NavBar({ variant = "overlay" }: NavBarProps) {
+export function NavBar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
-  const positionClass =
-    variant === "static" ? "relative" : "absolute top-0 left-0 right-0";
+
+  useEffect(() => {
+    function updateScrolled() {
+      setScrolled(window.scrollY > 24);
+    }
+
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -62,67 +67,69 @@ export function NavBar({ variant = "overlay" }: NavBarProps) {
 
   return (
     <>
-      <header
-        className={`nav-bar ${positionClass} z-20 flex w-full items-center ${interNav.className}${
-          menuOpen ? " nav-bar--menu-open" : ""
-        }`}
-      >
-        <div className="nav-bar__inner nav-bar__inner--desktop">
-          <nav className="nav-bar__nav nav-bar__nav--left" aria-label="Primary">
-            {leftLinks.map((link) => (
-              <Link key={link.label} href={link.href} className="nav-bar__link">
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+      <div className="site-header-shell">
+        <header
+          className={`nav-bar nav-bar--fixed ${interNav.className}${
+            scrolled ? " nav-bar--scrolled" : ""
+          }${menuOpen ? " nav-bar--menu-open" : ""}`}
+        >
+          <div className="nav-bar__inner nav-bar__inner--desktop">
+            <nav className="nav-bar__nav nav-bar__nav--left" aria-label="Primary">
+              {leftLinks.map((link) => (
+                <Link key={link.label} href={link.href} className="nav-bar__link">
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
 
-          <Link href="/" className="nav-bar__logo" aria-label="VAIB home">
-            <img
-              src="/vaib-logo.svg"
-              alt="VAIB"
-              width={120}
-              height={48}
-              className="nav-bar__logo-image"
-            />
-          </Link>
+            <Link href="/" className="nav-bar__logo" aria-label="VAIB home">
+              <img
+                src="/vaib-logo.svg"
+                alt="VAIB"
+                width={120}
+                height={48}
+                className="nav-bar__logo-image"
+              />
+            </Link>
 
-          <nav className="nav-bar__nav nav-bar__nav--right" aria-label="Secondary">
-            {rightLinks.map((link) => (
-              <Link key={link.label} href={link.href} className="nav-bar__link">
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
+            <nav className="nav-bar__nav nav-bar__nav--right" aria-label="Secondary">
+              {rightLinks.map((link) => (
+                <Link key={link.label} href={link.href} className="nav-bar__link">
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
 
-        <div className="nav-bar__inner nav-bar__inner--mobile">
-          <Link
-            href="/"
-            className="nav-bar__logo nav-bar__logo--mobile"
-            aria-label="VAIB home"
-            onClick={closeMenu}
-          >
-            <img
-              src="/vaib-logo.svg"
-              alt="VAIB"
-              width={100}
-              height={40}
-              className="nav-bar__logo-image"
-            />
-          </Link>
+          <div className="nav-bar__inner nav-bar__inner--mobile">
+            <Link
+              href="/"
+              className="nav-bar__logo nav-bar__logo--mobile"
+              aria-label="VAIB home"
+              onClick={closeMenu}
+            >
+              <img
+                src="/vaib-logo.svg"
+                alt="VAIB"
+                width={100}
+                height={40}
+                className="nav-bar__logo-image"
+              />
+            </Link>
 
-          <button
-            type="button"
-            className="nav-bar__menu-btn"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls={menuId}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <CloseIcon /> : <MenuIcon />}
-          </button>
-        </div>
-      </header>
+            <button
+              type="button"
+              className="nav-bar__menu-btn"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls={menuId}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
+        </header>
+      </div>
 
       <div
         id={menuId}

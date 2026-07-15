@@ -3,7 +3,6 @@ import { siteMedia } from "@/config/media";
 import { displayFont } from "@/lib/fonts";
 import { ScrollIndicator } from "./scroll-indicator";
 import { ShowreelButton } from "./showreel-button";
-import { NavBar } from "./nav-bar";
 
 const SLIDE_COUNT = 5;
 
@@ -22,8 +21,6 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black" />
         <div className="absolute inset-0 bg-black/25" />
       </div>
-
-      <NavBar />
 
       <div className="relative z-[1] flex w-full max-w-[611px] flex-col items-center gap-[30px] px-4 text-center">
         <h1

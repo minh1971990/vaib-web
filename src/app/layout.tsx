@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { NavBar } from "@/components/nav-bar";
 import { VaibLoadingScreen } from "@/components/vaib-loading-screen";
 import { displayFont, inter, interBody, interNav } from "@/lib/fonts";
 import "./globals.css";
@@ -32,6 +33,7 @@ export default function RootLayout({
     >
       <body className="min-h-full">
         <VaibLoadingScreen />
+        <NavBar />
         {children}
       </body>
     </html>

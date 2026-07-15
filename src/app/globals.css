@@ -30,22 +30,52 @@ html {
   scrollbar-gutter: stable;
 }
 
+.site-header-shell {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  width: 100%;
+  height: 0;
+  /* Keep nav out of document flow so heroes stay full-bleed underneath */
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Keep logo + close (X) above the full-screen menu overlay */
+.site-header-shell:has(.nav-bar--menu-open) {
+  z-index: 80;
+}
+
 .nav-bar {
+  pointer-events: auto;
   height: 100px;
   width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
   padding-inline: clamp(24px, 5.56vw, 80px);
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0.54) 0%,
     rgba(102, 102, 102, 0) 100%
   );
+  transition: background 0.25s ease, backdrop-filter 0.25s ease;
 }
 
-.nav-bar.absolute {
+.nav-bar--fixed {
+  position: absolute;
+  top: 0;
   left: 0;
   right: 0;
+  bottom: auto;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.nav-bar--scrolled {
+  background: rgba(5, 5, 5, 0.45);
+  backdrop-filter: blur(8px);
 }
 
 .nav-bar__inner--desktop {
@@ -150,7 +180,7 @@ html {
 .nav-mobile {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 65;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -402,7 +432,13 @@ body.vaib-loading-active {
 }
 
 @media (max-width: 900px) {
-  .nav-bar {
+  .nav-bar,
+  .nav-bar--fixed {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
     height: 80px;
     max-width: none;
     padding-inline: 15px;
@@ -437,13 +473,15 @@ body.vaib-loading-active {
   }
 
   .nav-bar--menu-open {
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    z-index: 50;
+    bottom: auto;
+    z-index: 70;
     max-width: none;
     margin-inline: 0;
+    background: #050505;
   }
 }
 

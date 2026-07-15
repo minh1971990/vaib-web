@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { displayFont } from "@/lib/fonts";
-import { NavBar } from "./nav-bar";
 
 type PageHeroSectionProps = {
   title: string;
@@ -27,8 +26,6 @@ export function PageHeroSection({
         />
         <div className="page-hero__gradient" />
       </div>
-
-      <NavBar />
 
       <div className="page-hero__content">
         <h1 className={`page-hero__title ${displayFont.className}`}>{title}</h1>
