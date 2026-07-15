@@ -48,6 +48,7 @@ export type ProjectBlogListItem = {
   id: string;
   slug: string;
   title: string;
+  subtitle?: string;
   image?: string;
   category: ProjectCategory;
   format?: string;
@@ -58,7 +59,6 @@ export type ProjectBlogListItem = {
 };
 
 export type ProjectBlog = ProjectBlogListItem & {
-  subtitle?: string;
   displayTitle?: string;
   excerpt?: string;
   productionHouse: string;

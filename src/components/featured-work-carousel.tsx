@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useState } from "react";
+import { ProjectCardSubtitle } from "@/components/project-card-subtitle";
 import { ProjectCoverPlaceholder } from "@/components/project-cover-placeholder";
 import { isBunnyThumbnailUrl } from "@/lib/bunny-stream";
 import { displayFont, interBody } from "@/lib/fonts";
@@ -60,10 +61,8 @@ function ProjectMeta({
         {project.title}
       </p>
       <div className={`project-card__footer ${interBody.className}`}>
-        <div className="project-card__info">
-          <span>Productionhouse</span>
-          <span className="project-card__divider" />
-        </div>
+        <ProjectCardSubtitle text={project.subtitle} />
+        <span className="project-card__divider" aria-hidden="true" />
         <Link
           href={`/projects/${project.slug}`}
           className={`project-card__link${active ? " project-card__link--active" : ""}`}

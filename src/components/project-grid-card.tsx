@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ProjectCardSubtitle } from "@/components/project-card-subtitle";
 import { ProjectCoverPlaceholder } from "@/components/project-cover-placeholder";
 import { isBunnyThumbnailUrl } from "@/lib/bunny-stream";
 import type { ProjectBlogListItem } from "@/types/project-blog";
@@ -64,10 +65,8 @@ export function ProjectGridCard({ project }: ProjectGridCardProps) {
           {project.title}
         </p>
         <div className={`projects-grid-card__footer ${interBody.className}`}>
-          <div className="projects-grid-card__info">
-            <span>Productionhouse</span>
-            <span className="projects-grid-card__divider" />
-          </div>
+          <ProjectCardSubtitle text={project.subtitle} />
+          <span className="projects-grid-card__divider" aria-hidden="true" />
           <Link href={`/projects/${project.slug}`} className="projects-grid-card__link">
             Chi tiết
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">

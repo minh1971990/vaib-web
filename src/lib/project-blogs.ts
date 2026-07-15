@@ -199,6 +199,7 @@ function mapRowToListItem(row: ProjectBlogRow): ProjectBlogListItem {
     id: row.id,
     slug: row.slug,
     title: row.title,
+    subtitle: row.subtitle?.trim() || undefined,
     image: resolvePreviewImage(coverPath, bunnyVideoId),
     category: row.category,
     format: meta?.format,
@@ -212,7 +213,6 @@ function mapRowToListItem(row: ProjectBlogRow): ProjectBlogListItem {
 function mapRowToBlog(row: ProjectBlogRow): ProjectBlog {
   return {
     ...mapRowToListItem(row),
-    subtitle: row.subtitle ?? undefined,
     excerpt: row.excerpt ?? undefined,
     productionHouse: row.production_house,
     meta: parseMeta(row.meta),

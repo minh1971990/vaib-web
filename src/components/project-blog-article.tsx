@@ -3,7 +3,6 @@ import { ProjectBlogContent } from "@/components/project-blog-content";
 import { ProjectBlogMetaGrid } from "@/components/project-blog-meta-grid";
 import { ProjectBlogShare } from "@/components/project-blog-share";
 import { ProjectBlogVideo } from "@/components/project-blog-video";
-import { displayFont } from "@/lib/fonts";
 
 type ProjectBlogArticleProps = {
   blog: ProjectBlog;
@@ -23,6 +22,8 @@ export function ProjectBlogArticle({ blog }: ProjectBlogArticleProps) {
 
   return (
     <article className="project-blog-article">
+      <h1 className="sr-only">{displayTitle}</h1>
+
       {blog.meta ? (
         <div className="project-blog-article__meta-band">
           <ProjectBlogMetaGrid meta={blog.meta} />
@@ -30,12 +31,6 @@ export function ProjectBlogArticle({ blog }: ProjectBlogArticleProps) {
       ) : null}
 
       <div className="project-blog-article__intro">
-        <header className="project-blog-article__hero">
-          <h1 className={`project-blog-article__title ${displayFont.className}`}>
-            {displayTitle}
-          </h1>
-        </header>
-
         {blog.videoLink ? (
           <ProjectBlogVideo videoLink={blog.videoLink} title={displayTitle} />
         ) : null}

@@ -21,6 +21,7 @@ const rawFallbackProjectBlogs: Omit<ProjectBlogListItem, "format">[] = [
     id: mockProjectSimplePureVibe.id,
     slug: MOCK_PROJECT_BLOG_SLUG,
     title: "Simple x Duong Domic",
+    subtitle: mockProjectSimplePureVibe.subtitle,
     image: mockProjectSimplePureVibe.image,
     category: mockProjectSimplePureVibe.category,
     hasVideo: mockProjectSimplePureVibe.hasVideo,

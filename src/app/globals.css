@@ -1092,13 +1092,14 @@ body.vaib-loading-active {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
-.projects-grid-card__info {
-  display: flex;
+.project-card-subtitle {
+  position: relative;
   flex: 1;
-  align-items: center;
-  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
@@ -1106,7 +1107,52 @@ body.vaib-loading-active {
   color: #f0f0f0;
 }
 
+.project-card-subtitle__static {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-card-subtitle__track {
+  display: none;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.project-card-subtitle__text {
+  display: inline-block;
+  padding-inline-end: 2rem;
+  white-space: nowrap;
+}
+
+.projects-grid-card:hover .project-card-subtitle--marquee .project-card-subtitle__static,
+.project-card:hover .project-card-subtitle--marquee .project-card-subtitle__static,
+.project-card--featured:hover .project-card-subtitle--marquee .project-card-subtitle__static {
+  visibility: hidden;
+}
+
+.projects-grid-card:hover .project-card-subtitle--marquee .project-card-subtitle__track,
+.project-card:hover .project-card-subtitle--marquee .project-card-subtitle__track,
+.project-card--featured:hover .project-card-subtitle--marquee .project-card-subtitle__track {
+  display: inline-flex;
+  position: absolute;
+  inset: 0 auto 0 0;
+  align-items: center;
+  animation: project-card-subtitle-marquee 9s linear infinite;
+}
+
+@keyframes project-card-subtitle-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .projects-grid-card__divider {
+  flex-shrink: 0;
   width: 1px;
   height: 20px;
   background: #f0f0f0;
@@ -1228,6 +1274,10 @@ body.vaib-loading-active {
   padding: 0 clamp(16px, 5vw, 80px) 100px;
 }
 
+.project-blog-page .featured-work {
+  border-top: 1px solid rgba(240, 240, 240, 0.2);
+}
+
 .project-blog-article {
   display: flex;
   flex-direction: column;
@@ -1241,7 +1291,9 @@ body.vaib-loading-active {
   width: 100%;
   max-width: 1280px;
   padding-top: 100px;
+  padding-bottom: 30px;
   margin-top: -80px;
+  border-bottom: 1px solid rgba(240, 240, 240, 0.2);
 }
 
 .project-blog-article__intro {
@@ -1569,6 +1621,7 @@ body.vaib-loading-active {
 
   .project-blog-article__meta-band {
     padding-top: 60px;
+    padding-bottom: 20px;
     margin-top: -40px;
   }
 
@@ -2596,6 +2649,7 @@ body.vaib-loading-active {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 @media (max-width: 900px) {
@@ -2666,6 +2720,7 @@ body.vaib-loading-active {
   flex: 1;
   align-items: center;
   gap: 10px;
+  min-width: 0;
   font-size: 16px;
   line-height: 24px;
   color: #f0f0f0;
@@ -2673,6 +2728,7 @@ body.vaib-loading-active {
 }
 
 .project-card__divider {
+  flex-shrink: 0;
   width: 1px;
   height: 20px;
   background: #f0f0f0;
