@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useState } from "react";
+import { ProjectCoverPlaceholder } from "@/components/project-cover-placeholder";
 import { displayFont, interBody } from "@/lib/fonts";
 import type { ProjectBlogListItem } from "@/types/project-blog";
 import { CarouselControls } from "./carousel-controls";
@@ -20,10 +21,14 @@ function FeaturedWorkImage({
   sizes,
   priority = false,
 }: {
-  src: string;
+  src?: string;
   sizes: string;
   priority?: boolean;
 }) {
+  if (!src) {
+    return <ProjectCoverPlaceholder variant="fill" />;
+  }
+
   return (
     <Image
       src={src}

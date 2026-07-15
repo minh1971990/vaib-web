@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ProjectCoverPlaceholder } from "@/components/project-cover-placeholder";
 import type { ProjectBlogListItem } from "@/types/project-blog";
 import { displayFont, interBody } from "@/lib/fonts";
 
@@ -34,14 +35,18 @@ export function ProjectGridCard({ project }: ProjectGridCardProps) {
   return (
     <article className="projects-grid-card">
       <div className="projects-grid-card__image">
-        <Image
-          src={project.image}
-          alt=""
-          width={0}
-          height={0}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-          className="projects-grid-card__img"
-        />
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt=""
+            width={0}
+            height={0}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+            className="projects-grid-card__img"
+          />
+        ) : (
+          <ProjectCoverPlaceholder />
+        )}
         {project.hasVideo ? (
           <div className="projects-grid-card__play">
             <PlayIcon />

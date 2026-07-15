@@ -1,10 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { PROJECTS_PER_PAGE, projectFilters } from "@/data/projects-grid";
+import { useEffect, useMemo, useState } from "react";
+import { PROJECTS_PER_PAGE } from "@/data/projects-grid";
+import { buildProjectTypeFilters, filterProjectsByType } from "@/lib/project-filters";
 import type { ProjectBlogListItem, ProjectFilterId } from "@/types/project-blog";
 import { displayFont, interBody } from "@/lib/fonts";
-import { ChevronDown, ProjectGridCard } from "./project-grid-card";
+import { ProjectGridCard } from "./project-grid-card";
+import { ProjectTypeFilterDropdown } from "./project-type-filter-dropdown";
 
 type ProjectsSectionProps = {
   projects: ProjectBlogListItem[];
@@ -14,13 +16,24 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilterId>("all");
   const [activePage, setActivePage] = useState(1);
 
-  const filteredProjects = useMemo(() => {
+  const filters = useMemo(() => buildProjectTypeFilters(projects), [projects]);
+
+  useEffect(() => {
     if (activeFilter === "all") {
-      return projects;
+      return;
     }
 
-    return projects.filter((project) => project.category === activeFilter);
-  }, [projects, activeFilter]);
+    const isValidFilter = filters.some((filter) => filter.id === activeFilter);
+    if (!isValidFilter) {
+      setActiveFilter("all");
+      setActivePage(1);
+    }
+  }, [activeFilter, filters]);
+
+  const filteredProjects = useMemo(
+    () => filterProjectsByType(projects, activeFilter),
+    [projects, activeFilter],
+  );
 
   const totalPages = Math.max(1, Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE));
 
@@ -28,6 +41,12 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     const start = (activePage - 1) * PROJECTS_PER_PAGE;
     return filteredProjects.slice(start, start + PROJECTS_PER_PAGE);
   }, [activePage, filteredProjects]);
+
+  useEffect(() => {
+    if (activePage > totalPages) {
+      setActivePage(totalPages);
+    }
+  }, [activePage, totalPages]);
 
   const handleFilterChange = (filter: ProjectFilterId) => {
     setActiveFilter(filter);
@@ -46,32 +65,27 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           </p>
         </div>
 
-        <div className="projects-filters" role="tablist" aria-label="Project categories">
-          {projectFilters.map((filter) => {
-            const isActive = activeFilter === filter.id;
-            return (
-              <button
-                key={filter.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`projects-filter${isActive ? " projects-filter--active" : ""} ${interBody.className}`}
-                onClick={() => handleFilterChange(filter.id)}
-              >
-                <span>{filter.label}</span>
-                <ChevronDown active={isActive} />
-              </button>
-            );
-          })}
+        <div className="projects-filters">
+          <ProjectTypeFilterDropdown
+            filters={filters}
+            activeFilter={activeFilter}
+            onChange={handleFilterChange}
+          />
         </div>
       </div>
 
       <div className="projects-masonry">
-        {paginatedProjects.map((project) => (
-          <div key={project.id} className="projects-masonry__item">
-            <ProjectGridCard project={project} />
-          </div>
-        ))}
+        {paginatedProjects.length > 0 ? (
+          paginatedProjects.map((project) => (
+            <div key={project.id} className="projects-masonry__item">
+              <ProjectGridCard project={project} />
+            </div>
+          ))
+        ) : (
+          <p className={`projects-section__empty ${interBody.className}`}>
+            No projects found for this type yet.
+          </p>
+        )}
       </div>
 
       {totalPages > 1 ? (

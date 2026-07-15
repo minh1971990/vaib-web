@@ -2,6 +2,7 @@ import type { ProjectBlog } from "@/types/project-blog";
 import { ProjectBlogContent } from "@/components/project-blog-content";
 import { ProjectBlogMetaGrid } from "@/components/project-blog-meta-grid";
 import { ProjectBlogShare } from "@/components/project-blog-share";
+import { ProjectBlogVideo } from "@/components/project-blog-video";
 import { displayFont } from "@/lib/fonts";
 
 type ProjectBlogArticleProps = {
@@ -34,6 +35,10 @@ export function ProjectBlogArticle({ blog }: ProjectBlogArticleProps) {
             {displayTitle}
           </h1>
         </header>
+
+        {blog.bunnyVideoId ? (
+          <ProjectBlogVideo videoId={blog.bunnyVideoId} title={displayTitle} />
+        ) : null}
 
         <ProjectBlogContent blocks={blog.content} variant="gallery" />
 

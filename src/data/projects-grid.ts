@@ -3,19 +3,20 @@ import {
   mockProjectSimplePureVibe,
 } from "@/data/mock-project-blogs";
 import { siteMedia } from "@/config/media";
-import type { ProjectBlogListItem, ProjectCategory, ProjectFilterId } from "@/types/project-blog";
+import type { ProjectBlogListItem, ProjectCategory } from "@/types/project-blog";
 
-export type { ProjectCategory, ProjectFilterId };
+export type { ProjectCategory };
 
-export const projectFilters: { id: ProjectFilterId; label: string }[] = [
-  { id: "all", label: "All Projects" },
-  { id: "kv", label: "KV/OOH/Led Billboard" },
-  { id: "tvc", label: "TVC/iTVC" },
-  { id: "short", label: "Short Film" },
-];
+export const PROJECTS_PER_PAGE = 9;
+
+const FALLBACK_FORMAT_BY_CATEGORY: Record<ProjectCategory, string> = {
+  kv: "KV/OOH/Led Billboard",
+  tvc: "TVC/iTVC",
+  short: "Short Film",
+};
 
 /** Static fallback when Supabase is not configured or empty. */
-export const fallbackProjectBlogs: ProjectBlogListItem[] = [
+const rawFallbackProjectBlogs: Omit<ProjectBlogListItem, "format">[] = [
   {
     id: mockProjectSimplePureVibe.id,
     slug: MOCK_PROJECT_BLOG_SLUG,
@@ -140,4 +141,12 @@ export const fallbackProjectBlogs: ProjectBlogListItem[] = [
   },
 ];
 
-export const PROJECTS_PER_PAGE = 9;
+export const fallbackProjectBlogs: ProjectBlogListItem[] = rawFallbackProjectBlogs.map(
+  (project) => ({
+    ...project,
+    format:
+      project.slug === MOCK_PROJECT_BLOG_SLUG
+        ? mockProjectSimplePureVibe.meta?.format
+        : FALLBACK_FORMAT_BY_CATEGORY[project.category],
+  }),
+);

@@ -1,6 +1,6 @@
 export type ProjectCategory = "kv" | "tvc" | "short";
 
-export type ProjectFilterId = ProjectCategory | "all";
+export type ProjectFilterId = "all" | (string & {});
 
 export type ProjectBlogHeadingBlock = {
   type: "heading";
@@ -48,9 +48,11 @@ export type ProjectBlogListItem = {
   id: string;
   slug: string;
   title: string;
-  image: string;
+  image?: string;
   category: ProjectCategory;
+  format?: string;
   hasVideo?: boolean;
+  bunnyVideoId?: string;
   featured?: boolean;
 };
 
@@ -70,11 +72,12 @@ export type ProjectBlogRow = {
   title: string;
   subtitle: string | null;
   category: ProjectCategory;
-  cover_image_path: string;
+  cover_image_path: string | null;
   excerpt: string | null;
   meta: unknown;
   content: unknown;
   has_video: boolean;
+  bunny_video_id?: string | null;
   featured: boolean;
   production_house: string;
   published: boolean;

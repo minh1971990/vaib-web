@@ -1,5 +1,6 @@
 import { fallbackProjectBlogs } from "@/data/projects-grid";
 import { getMockProjectBlog } from "@/data/mock-project-blogs";
+import { parseBunnyVideoId } from "@/lib/bunny-stream";
 import { createStaticClient } from "@/lib/supabase/static";
 import {
   STORAGE_BUCKETS,
@@ -133,14 +134,43 @@ function parseMeta(meta: unknown): ProjectBlogMeta | undefined {
   return parsed;
 }
 
+function resolveBunnyVideoId(
+  row: Pick<ProjectBlogRow, "bunny_video_id">,
+  metaRaw: unknown,
+): string | null {
+  const fromColumn = parseBunnyVideoId(row.bunny_video_id);
+  if (fromColumn) {
+    return fromColumn;
+  }
+
+  if (!isRecord(metaRaw)) {
+    return null;
+  }
+
+  return (
+    parseBunnyVideoId(
+      typeof metaRaw.bunny_video_id === "string" ? metaRaw.bunny_video_id : null,
+    ) ??
+    parseBunnyVideoId(
+      typeof metaRaw.video_url === "string" ? metaRaw.video_url : null,
+    )
+  );
+}
+
 function mapRowToListItem(row: ProjectBlogRow): ProjectBlogListItem {
+  const coverPath = row.cover_image_path?.trim();
+  const meta = parseMeta(row.meta);
+  const bunnyVideoId = resolveBunnyVideoId(row, row.meta);
+
   return {
     id: row.id,
     slug: row.slug,
     title: row.title,
-    image: resolveBlogMediaPath(row.cover_image_path),
+    image: coverPath ? resolveBlogMediaPath(coverPath) : undefined,
     category: row.category,
-    hasVideo: row.has_video,
+    format: meta?.format,
+    hasVideo: row.has_video || Boolean(bunnyVideoId),
+    bunnyVideoId: bunnyVideoId ?? undefined,
     featured: row.featured,
   };
 }

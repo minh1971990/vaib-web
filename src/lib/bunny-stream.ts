@@ -55,3 +55,40 @@ export function getBunnyStreamThumbnailUrl(videoId: string): string | null {
 
   return `https://${hostname}/${videoId}/thumbnail.jpg`;
 }
+
+const BUNNY_VIDEO_ID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Accepts a raw Bunny video GUID or common Bunny URLs (embed, iframe, CDN).
+ * Returns the video GUID, or null if the value cannot be parsed.
+ */
+export function parseBunnyVideoId(value: string | null | undefined): string | null {
+  const trimmed = value?.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  if (BUNNY_VIDEO_ID_PATTERN.test(trimmed)) {
+    return trimmed;
+  }
+
+  try {
+    const url = new URL(trimmed);
+    const embedMatch = url.pathname.match(
+      /\/embed\/[^/]+\/([0-9a-f-]{36})/i,
+    );
+    if (embedMatch?.[1]) {
+      return embedMatch[1];
+    }
+
+    const cdnMatch = url.pathname.match(/^\/([0-9a-f-]{36})\//i);
+    if (cdnMatch?.[1]) {
+      return cdnMatch[1];
+    }
+  } catch {
+    // Not a URL — fall through.
+  }
+
+  return null;
+}
