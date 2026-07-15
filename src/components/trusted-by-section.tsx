@@ -23,7 +23,7 @@ export function TrustedBySection() {
               src={logo.src}
               alt={logo.alt}
               fill
-              sizes="200px"
+              sizes="(max-width: 900px) 45vw, 200px"
               className="trusted-by__logo-image"
             />
           </div>
