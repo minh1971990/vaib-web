@@ -6,14 +6,36 @@ import { buildProjectTypeFilters, filterProjectsByType } from "@/lib/project-fil
 import type { ProjectBlogListItem, ProjectFilterId } from "@/types/project-blog";
 import { displayFont, interBody } from "@/lib/fonts";
 import { ProjectGridCard } from "./project-grid-card";
+import {
+  ProjectSortDropdown,
+  type ProjectSortId,
+} from "./project-sort-dropdown";
 import { ProjectTypeFilterDropdown } from "./project-type-filter-dropdown";
 
 type ProjectsSectionProps = {
   projects: ProjectBlogListItem[];
 };
 
+function sortProjects(
+  projects: ProjectBlogListItem[],
+  sortId: ProjectSortId,
+): ProjectBlogListItem[] {
+  const sorted = [...projects];
+
+  if (sortId === "sort-order") {
+    return sorted.sort((a, b) => (b.sortOrder ?? 0) - (a.sortOrder ?? 0));
+  }
+
+  sorted.sort((a, b) =>
+    a.title.localeCompare(b.title, "vi", { sensitivity: "base" }),
+  );
+
+  return sortId === "alpha-desc" ? sorted.reverse() : sorted;
+}
+
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilterId>("all");
+  const [activeSort, setActiveSort] = useState<ProjectSortId>("sort-order");
   const [activePage, setActivePage] = useState(1);
 
   const filters = useMemo(() => buildProjectTypeFilters(projects), [projects]);
@@ -35,12 +57,17 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     [projects, activeFilter],
   );
 
-  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE));
+  const sortedProjects = useMemo(
+    () => sortProjects(filteredProjects, activeSort),
+    [filteredProjects, activeSort],
+  );
+
+  const totalPages = Math.max(1, Math.ceil(sortedProjects.length / PROJECTS_PER_PAGE));
 
   const paginatedProjects = useMemo(() => {
     const start = (activePage - 1) * PROJECTS_PER_PAGE;
-    return filteredProjects.slice(start, start + PROJECTS_PER_PAGE);
-  }, [activePage, filteredProjects]);
+    return sortedProjects.slice(start, start + PROJECTS_PER_PAGE);
+  }, [activePage, sortedProjects]);
 
   useEffect(() => {
     if (activePage > totalPages) {
@@ -50,6 +77,11 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 
   const handleFilterChange = (filter: ProjectFilterId) => {
     setActiveFilter(filter);
+    setActivePage(1);
+  };
+
+  const handleSortChange = (sortId: ProjectSortId) => {
+    setActiveSort(sortId);
     setActivePage(1);
   };
 
@@ -71,6 +103,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             activeFilter={activeFilter}
             onChange={handleFilterChange}
           />
+          <ProjectSortDropdown value={activeSort} onChange={handleSortChange} />
         </div>
       </div>
 

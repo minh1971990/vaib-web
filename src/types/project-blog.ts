@@ -56,6 +56,7 @@ export type ProjectBlogListItem = {
   videoLink?: string;
   bunnyVideoId?: string;
   featured?: boolean;
+  sortOrder?: number;
 };
 
 export type ProjectBlog = ProjectBlogListItem & {

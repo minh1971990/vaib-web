@@ -207,6 +207,7 @@ function mapRowToListItem(row: ProjectBlogRow): ProjectBlogListItem {
     videoLink: videoLink ?? undefined,
     bunnyVideoId: bunnyVideoId ?? undefined,
     featured: row.featured,
+    sortOrder: row.sort_order,
   };
 }
 
