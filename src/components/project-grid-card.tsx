@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProjectCoverPlaceholder } from "@/components/project-cover-placeholder";
+import { isBunnyThumbnailUrl } from "@/lib/bunny-stream";
 import type { ProjectBlogListItem } from "@/types/project-blog";
 import { displayFont, interBody } from "@/lib/fonts";
 
@@ -32,6 +33,8 @@ type ProjectGridCardProps = {
 };
 
 export function ProjectGridCard({ project }: ProjectGridCardProps) {
+  const useBunnyThumb = isBunnyThumbnailUrl(project.image);
+
   return (
     <article className="projects-grid-card">
       <div className="projects-grid-card__image">
@@ -39,13 +42,15 @@ export function ProjectGridCard({ project }: ProjectGridCardProps) {
           <Image
             src={project.image}
             alt=""
-            width={0}
-            height={0}
+            fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
             className="projects-grid-card__img"
+            loading="lazy"
+            // Bunny CDN blocks server-side fetches without a browser Referer.
+            unoptimized={useBunnyThumb}
           />
         ) : (
-          <ProjectCoverPlaceholder />
+          <ProjectCoverPlaceholder variant="fill" />
         )}
         {project.hasVideo ? (
           <div className="projects-grid-card__play">

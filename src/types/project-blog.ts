@@ -52,6 +52,7 @@ export type ProjectBlogListItem = {
   category: ProjectCategory;
   format?: string;
   hasVideo?: boolean;
+  videoLink?: string;
   bunnyVideoId?: string;
   featured?: boolean;
 };
@@ -77,6 +78,7 @@ export type ProjectBlogRow = {
   meta: unknown;
   content: unknown;
   has_video: boolean;
+  video_link?: string | null;
   bunny_video_id?: string | null;
   featured: boolean;
   production_house: string;

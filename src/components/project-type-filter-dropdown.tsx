@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { ProjectFilterId } from "@/types/project-blog";
 import { interBody } from "@/lib/fonts";
 
@@ -31,17 +32,60 @@ function ChevronDown({ open }: { open: boolean }) {
   );
 }
 
+type MenuPosition = {
+  top: number;
+  left: number;
+  width: number;
+};
+
 export function ProjectTypeFilterDropdown({
   filters,
   activeFilter,
   onChange,
 }: ProjectTypeFilterDropdownProps) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [menuPosition, setMenuPosition] = useState<MenuPosition | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLUListElement>(null);
   const listboxId = useId();
 
   const activeLabel =
     filters.find((filter) => filter.id === activeFilter)?.label ?? "All Projects";
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!open) {
+      setMenuPosition(null);
+      return;
+    }
+
+    function updatePosition() {
+      const trigger = rootRef.current;
+      if (!trigger) {
+        return;
+      }
+
+      const rect = trigger.getBoundingClientRect();
+      setMenuPosition({
+        top: rect.bottom + 8,
+        left: rect.left,
+        width: rect.width,
+      });
+    }
+
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) {
@@ -49,9 +93,11 @@ export function ProjectTypeFilterDropdown({
     }
 
     function handlePointerDown(event: MouseEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
+      const target = event.target as Node;
+      if (rootRef.current?.contains(target) || menuRef.current?.contains(target)) {
+        return;
       }
+      setOpen(false);
     }
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -74,6 +120,43 @@ export function ProjectTypeFilterDropdown({
     setOpen(false);
   };
 
+  const menu =
+    open && mounted && menuPosition
+      ? createPortal(
+          <ul
+            ref={menuRef}
+            id={listboxId}
+            role="listbox"
+            aria-label="Project types"
+            className={`projects-filter-dropdown__menu projects-filter-dropdown__menu--portal ${interBody.className}`}
+            style={{
+              top: menuPosition.top,
+              left: menuPosition.left,
+              width: menuPosition.width,
+            }}
+          >
+            {filters.map((filter) => {
+              const isActive = filter.id === activeFilter;
+
+              return (
+                <li key={filter.id} role="presentation">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={isActive}
+                    className={`projects-filter-dropdown__option${isActive ? " projects-filter-dropdown__option--active" : ""}`}
+                    onClick={() => handleSelect(filter.id)}
+                  >
+                    {filter.label}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>,
+          document.body,
+        )
+      : null;
+
   return (
     <div className="projects-filter-dropdown" ref={rootRef}>
       <button
@@ -87,33 +170,7 @@ export function ProjectTypeFilterDropdown({
         <span>{activeLabel}</span>
         <ChevronDown open={open} />
       </button>
-
-      {open ? (
-        <ul
-          id={listboxId}
-          role="listbox"
-          aria-label="Project types"
-          className={`projects-filter-dropdown__menu ${interBody.className}`}
-        >
-          {filters.map((filter) => {
-            const isActive = filter.id === activeFilter;
-
-            return (
-              <li key={filter.id} role="presentation">
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={isActive}
-                  className={`projects-filter-dropdown__option${isActive ? " projects-filter-dropdown__option--active" : ""}`}
-                  onClick={() => handleSelect(filter.id)}
-                >
-                  {filter.label}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
+      {menu}
     </div>
   );
 }

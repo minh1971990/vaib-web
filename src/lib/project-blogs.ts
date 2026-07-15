@@ -1,6 +1,9 @@
 import { fallbackProjectBlogs } from "@/data/projects-grid";
 import { getMockProjectBlog } from "@/data/mock-project-blogs";
-import { parseBunnyVideoId } from "@/lib/bunny-stream";
+import {
+  getBunnyStreamThumbnailUrl,
+  parseBunnyVideoId,
+} from "@/lib/bunny-stream";
 import { createStaticClient } from "@/lib/supabase/static";
 import {
   STORAGE_BUCKETS,
@@ -134,42 +137,73 @@ function parseMeta(meta: unknown): ProjectBlogMeta | undefined {
   return parsed;
 }
 
-function resolveBunnyVideoId(
-  row: Pick<ProjectBlogRow, "bunny_video_id">,
+function resolveVideoLink(
+  row: Pick<ProjectBlogRow, "video_link" | "bunny_video_id">,
   metaRaw: unknown,
 ): string | null {
-  const fromColumn = parseBunnyVideoId(row.bunny_video_id);
-  if (fromColumn) {
-    return fromColumn;
+  const fromVideoLink = row.video_link?.trim();
+  if (fromVideoLink) {
+    return fromVideoLink;
+  }
+
+  const fromLegacyColumn = row.bunny_video_id?.trim();
+  if (fromLegacyColumn) {
+    return fromLegacyColumn;
   }
 
   if (!isRecord(metaRaw)) {
     return null;
   }
 
-  return (
-    parseBunnyVideoId(
-      typeof metaRaw.bunny_video_id === "string" ? metaRaw.bunny_video_id : null,
-    ) ??
-    parseBunnyVideoId(
-      typeof metaRaw.video_url === "string" ? metaRaw.video_url : null,
-    )
-  );
+  if (typeof metaRaw.video_link === "string" && metaRaw.video_link.trim()) {
+    return metaRaw.video_link.trim();
+  }
+
+  if (
+    typeof metaRaw.bunny_video_id === "string" &&
+    metaRaw.bunny_video_id.trim()
+  ) {
+    return metaRaw.bunny_video_id.trim();
+  }
+
+  if (typeof metaRaw.video_url === "string" && metaRaw.video_url.trim()) {
+    return metaRaw.video_url.trim();
+  }
+
+  return null;
+}
+
+function resolvePreviewImage(
+  coverPath: string | undefined,
+  bunnyVideoId: string | null,
+): string | undefined {
+  if (coverPath) {
+    return resolveBlogMediaPath(coverPath);
+  }
+
+  // Bunny Stream thumbnail.jpg is a small static JPEG — never loads video bytes.
+  if (bunnyVideoId) {
+    return getBunnyStreamThumbnailUrl(bunnyVideoId) ?? undefined;
+  }
+
+  return undefined;
 }
 
 function mapRowToListItem(row: ProjectBlogRow): ProjectBlogListItem {
-  const coverPath = row.cover_image_path?.trim();
+  const coverPath = row.cover_image_path?.trim() || undefined;
   const meta = parseMeta(row.meta);
-  const bunnyVideoId = resolveBunnyVideoId(row, row.meta);
+  const videoLink = resolveVideoLink(row, row.meta);
+  const bunnyVideoId = videoLink ? parseBunnyVideoId(videoLink) : null;
 
   return {
     id: row.id,
     slug: row.slug,
     title: row.title,
-    image: coverPath ? resolveBlogMediaPath(coverPath) : undefined,
+    image: resolvePreviewImage(coverPath, bunnyVideoId),
     category: row.category,
     format: meta?.format,
-    hasVideo: row.has_video || Boolean(bunnyVideoId),
+    hasVideo: row.has_video || Boolean(videoLink),
+    videoLink: videoLink ?? undefined,
     bunnyVideoId: bunnyVideoId ?? undefined,
     featured: row.featured,
   };
@@ -196,7 +230,7 @@ async function fetchPublishedRows(): Promise<ProjectBlogRow[] | null> {
   const { data, error } = await supabase
     .from("project_blogs")
     .select(
-      "id, slug, title, subtitle, category, cover_image_path, excerpt, meta, content, has_video, featured, production_house, published, published_at, sort_order",
+      "id, slug, title, subtitle, category, cover_image_path, excerpt, meta, content, has_video, video_link, featured, production_house, published, published_at, sort_order",
     )
     .eq("published", true)
     .order("sort_order", { ascending: false })
@@ -237,7 +271,7 @@ export async function getProjectBlogBySlug(
     const { data, error } = await supabase
       .from("project_blogs")
       .select(
-        "id, slug, title, subtitle, category, cover_image_path, excerpt, meta, content, has_video, featured, production_house, published, published_at, sort_order",
+        "id, slug, title, subtitle, category, cover_image_path, excerpt, meta, content, has_video, video_link, featured, production_house, published, published_at, sort_order",
       )
       .eq("slug", slug)
       .eq("published", true)

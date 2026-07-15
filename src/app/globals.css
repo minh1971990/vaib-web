@@ -722,6 +722,11 @@ body.vaib-loading-active {
   overflow: hidden;
 }
 
+/* Let the projects filter menu extend outside the content frame */
+.projects-page .page-content {
+  overflow: visible;
+}
+
 .page-content__glows {
   position: absolute;
   inset: 0;
@@ -780,6 +785,8 @@ body.vaib-loading-active {
   align-items: center;
   gap: 40px;
   width: 100%;
+  position: relative;
+  z-index: 30;
 }
 
 .projects-section__title-wrap {
@@ -811,11 +818,14 @@ body.vaib-loading-active {
   display: flex;
   justify-content: center;
   width: 100%;
+  position: relative;
+  z-index: 30;
 }
 
 .projects-filter-dropdown {
   position: relative;
   width: min(100%, 320px);
+  z-index: 30;
 }
 
 .projects-filter-dropdown__trigger {
@@ -853,24 +863,23 @@ body.vaib-loading-active {
 }
 
 .projects-filter-dropdown__menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 20;
+  z-index: 50;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  width: 100%;
-  max-height: 320px;
+  max-height: min(360px, 60vh);
   margin: 0;
   padding: 8px;
   overflow-y: auto;
   list-style: none;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
-  background: rgba(8, 8, 8, 0.96);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(12px);
+  background: #0a0a0a;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.projects-filter-dropdown__menu--portal {
+  position: fixed;
 }
 
 .projects-filter-dropdown__option {
@@ -916,6 +925,20 @@ body.vaib-loading-active {
   min-width: 0;
 }
 
+/* Page with 1 leftover card (e.g. 4th, 7th…): center it in the middle column */
+.projects-masonry__item:last-child:nth-child(3n + 1) {
+  grid-column: 2;
+}
+
+/* Page with 2 leftover cards: nudge the pair toward the center */
+.projects-masonry__item:nth-last-child(2):nth-child(3n + 1) {
+  grid-column: 2;
+}
+
+.projects-masonry__item:last-child:nth-child(3n + 2) {
+  grid-column: 3;
+}
+
 .projects-grid-card {
   display: flex;
   flex-direction: column;
@@ -936,9 +959,11 @@ body.vaib-loading-active {
 .projects-grid-card__image {
   position: relative;
   width: 100%;
+  aspect-ratio: 8 / 5;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.02);
   border-radius: 25px;
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .project-cover-placeholder {
@@ -958,7 +983,7 @@ body.vaib-loading-active {
 
 .project-cover-placeholder--inline {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 8 / 5;
 }
 
 .project-cover-placeholder--fill {
@@ -981,9 +1006,12 @@ body.vaib-loading-active {
 }
 
 .projects-grid-card__img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 .projects-grid-card__play {
@@ -1280,6 +1308,7 @@ body.vaib-loading-active {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #0a0a0a;
+  border-radius: 12px;
 }
 
 .project-blog-video__player {
@@ -1442,6 +1471,19 @@ body.vaib-loading-active {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;
   }
+
+  .projects-masonry__item:last-child:nth-child(3n + 1),
+  .projects-masonry__item:nth-last-child(2):nth-child(3n + 1),
+  .projects-masonry__item:last-child:nth-child(3n + 2) {
+    grid-column: auto;
+  }
+
+  /* Odd leftover card on a 2-column page: center it */
+  .projects-masonry__item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 32px) / 2);
+  }
 }
 
 @media (max-width: 640px) {
@@ -1469,6 +1511,12 @@ body.vaib-loading-active {
   .projects-masonry {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .projects-masonry__item:last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
   }
 
   .page-content {

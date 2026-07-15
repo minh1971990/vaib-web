@@ -56,11 +56,16 @@ export function getBunnyStreamThumbnailUrl(videoId: string): string | null {
   return `https://${hostname}/${videoId}/thumbnail.jpg`;
 }
 
+export function isBunnyThumbnailUrl(url: string | null | undefined): boolean {
+  if (!url) return false;
+  return /b-cdn\.net\/.+\/thumbnail\.jpe?g/i.test(url);
+}
+
 const BUNNY_VIDEO_ID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * Accepts a raw Bunny video GUID or common Bunny URLs (embed, iframe, CDN).
+ * Accepts a raw Bunny video GUID or common Bunny URLs (embed, play, CDN).
  * Returns the video GUID, or null if the value cannot be parsed.
  */
 export function parseBunnyVideoId(value: string | null | undefined): string | null {
@@ -75,14 +80,14 @@ export function parseBunnyVideoId(value: string | null | undefined): string | nu
 
   try {
     const url = new URL(trimmed);
-    const embedMatch = url.pathname.match(
-      /\/embed\/[^/]+\/([0-9a-f-]{36})/i,
+    const playerMatch = url.pathname.match(
+      /\/(?:embed|play)\/[^/]+\/([0-9a-f-]{36})/i,
     );
-    if (embedMatch?.[1]) {
-      return embedMatch[1];
+    if (playerMatch?.[1]) {
+      return playerMatch[1];
     }
 
-    const cdnMatch = url.pathname.match(/^\/([0-9a-f-]{36})\//i);
+    const cdnMatch = url.pathname.match(/^\/([0-9a-f-]{36})(?:\/|$)/i);
     if (cdnMatch?.[1]) {
       return cdnMatch[1];
     }
@@ -91,4 +96,20 @@ export function parseBunnyVideoId(value: string | null | undefined): string | nu
   }
 
   return null;
+}
+
+/**
+ * Always returns a full-size /embed/ player URL.
+ * Bunny /play/ links are share pages and render tiny inside iframes.
+ */
+export function resolveBunnyEmbedUrl(
+  value: string | null | undefined,
+  options: BunnyEmbedOptions = {},
+): string | null {
+  const videoId = parseBunnyVideoId(value);
+  if (!videoId) {
+    return null;
+  }
+
+  return getBunnyStreamEmbedUrl(videoId, options);
 }

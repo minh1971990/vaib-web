@@ -1,14 +1,14 @@
 "use client";
 
-import { getBunnyStreamEmbedUrl } from "@/lib/bunny-stream";
+import { resolveBunnyEmbedUrl } from "@/lib/bunny-stream";
 
 type ProjectBlogVideoProps = {
-  videoId: string;
+  videoLink: string;
   title: string;
 };
 
-export function ProjectBlogVideo({ videoId, title }: ProjectBlogVideoProps) {
-  const embedUrl = getBunnyStreamEmbedUrl(videoId, {
+export function ProjectBlogVideo({ videoLink, title }: ProjectBlogVideoProps) {
+  const embedUrl = resolveBunnyEmbedUrl(videoLink, {
     autoplay: false,
     muted: false,
     preload: true,

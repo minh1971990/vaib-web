@@ -36,8 +36,8 @@ export function ProjectBlogArticle({ blog }: ProjectBlogArticleProps) {
           </h1>
         </header>
 
-        {blog.bunnyVideoId ? (
-          <ProjectBlogVideo videoId={blog.bunnyVideoId} title={displayTitle} />
+        {blog.videoLink ? (
+          <ProjectBlogVideo videoLink={blog.videoLink} title={displayTitle} />
         ) : null}
 
         <ProjectBlogContent blocks={blog.content} variant="gallery" />

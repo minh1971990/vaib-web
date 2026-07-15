@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { ProjectCoverPlaceholder } from "@/components/project-cover-placeholder";
+import { isBunnyThumbnailUrl } from "@/lib/bunny-stream";
 import { displayFont, interBody } from "@/lib/fonts";
 import type { ProjectBlogListItem } from "@/types/project-blog";
 import { CarouselControls } from "./carousel-controls";
@@ -37,6 +38,7 @@ function FeaturedWorkImage({
       sizes={sizes}
       priority={priority}
       className="object-cover"
+      unoptimized={isBunnyThumbnailUrl(src)}
     />
   );
 }
