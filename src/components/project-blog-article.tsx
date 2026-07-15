@@ -8,36 +8,25 @@ type ProjectBlogArticleProps = {
   blog: ProjectBlog;
 };
 
-function getDisplayTitle(blog: ProjectBlog): string {
-  if (blog.displayTitle) {
-    return blog.displayTitle;
-  }
-
-  return blog.subtitle ? `${blog.title} ${blog.subtitle}` : blog.title;
-}
-
 export function ProjectBlogArticle({ blog }: ProjectBlogArticleProps) {
-  const displayTitle = getDisplayTitle(blog);
-  const shareTitle = displayTitle;
+  const hasMetaBand = Boolean(blog.meta || blog.subtitle?.trim());
 
   return (
     <article className="project-blog-article">
-      <h1 className="sr-only">{displayTitle}</h1>
-
-      {blog.meta ? (
+      {hasMetaBand ? (
         <div className="project-blog-article__meta-band">
-          <ProjectBlogMetaGrid meta={blog.meta} />
+          <ProjectBlogMetaGrid meta={blog.meta} description={blog.subtitle} />
         </div>
       ) : null}
 
       <div className="project-blog-article__intro">
         {blog.videoLink ? (
-          <ProjectBlogVideo videoLink={blog.videoLink} title={displayTitle} />
+          <ProjectBlogVideo videoLink={blog.videoLink} title={blog.title} />
         ) : null}
 
         <ProjectBlogContent blocks={blog.content} variant="gallery" />
 
-        <ProjectBlogShare title={shareTitle} />
+        <ProjectBlogShare title={blog.title} />
       </div>
     </article>
   );

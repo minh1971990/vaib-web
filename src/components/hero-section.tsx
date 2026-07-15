@@ -8,7 +8,7 @@ const SLIDE_COUNT = 5;
 
 export function HeroSection() {
   return (
-    <section className="relative mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col items-center justify-center overflow-hidden rounded-br-[80px]">
+    <section className="home-hero relative flex min-h-dvh w-full flex-col items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <Image
           src={siteMedia.homepage.hero}

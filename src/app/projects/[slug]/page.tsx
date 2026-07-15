@@ -12,7 +12,6 @@ import {
   getProjectBlogBySlug,
   getPublishedProjectBlogSlugs,
 } from "@/lib/project-blogs";
-import type { ProjectBlog } from "@/types/project-blog";
 
 type ProjectBlogPageProps = {
   params: Promise<{ slug: string }>;
@@ -35,22 +34,12 @@ export async function generateMetadata({
     return { title: "Project — VAIB" };
   }
 
-  const title = blog.displayTitle ?? blog.subtitle
-    ? `${blog.title} ${blog.subtitle ?? ""}`.trim()
-    : blog.title;
+  const title = blog.title;
 
   return {
     title: `${title} — VAIB`,
     description: blog.excerpt ?? `Project case study: ${title}`,
   };
-}
-
-function getHeroTitle(blog: ProjectBlog): string {
-  if (blog.displayTitle) {
-    return blog.displayTitle;
-  }
-
-  return blog.subtitle ? `${blog.title} ${blog.subtitle}` : blog.title;
 }
 
 export default async function ProjectBlogPage({ params }: ProjectBlogPageProps) {
@@ -61,12 +50,10 @@ export default async function ProjectBlogPage({ params }: ProjectBlogPageProps) 
     notFound();
   }
 
-  const heroTitle = getHeroTitle(blog);
-
   return (
     <main className="projects-page project-blog-page">
       <PageHeroSection
-        title={heroTitle}
+        title={blog.title}
         imageSrc={siteMedia.projects.hero}
         imagePosition="center"
       />

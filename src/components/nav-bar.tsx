@@ -157,17 +157,21 @@ export function NavBar() {
 
         <div className="nav-mobile__socials">
           <a
-            href="#"
+            href="https://www.facebook.com/VAIB.PRODUCTIONHOUSE"
             className="nav-mobile__social"
             aria-label="Facebook"
+            target="_blank"
+            rel="noopener noreferrer"
             tabIndex={menuOpen ? undefined : -1}
           >
             <FacebookIcon />
           </a>
           <a
-            href="#"
+            href="https://www.instagram.com/vaib.production/"
             className="nav-mobile__social"
             aria-label="Instagram"
+            target="_blank"
+            rel="noopener noreferrer"
             tabIndex={menuOpen ? undefined : -1}
           >
             <InstagramIcon />
