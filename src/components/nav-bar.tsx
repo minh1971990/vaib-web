@@ -84,7 +84,7 @@ export function NavBar() {
 
             <Link href="/" className="nav-bar__logo" aria-label="VAIB home">
               <img
-                src="/vaib-logo.svg"
+                src="/vaib-logo-temp.png"
                 alt="VAIB"
                 width={120}
                 height={48}
@@ -109,7 +109,7 @@ export function NavBar() {
               onClick={closeMenu}
             >
               <img
-                src="/vaib-logo.svg"
+                src="/vaib-logo-temp.png"
                 alt="VAIB"
                 width={100}
                 height={40}

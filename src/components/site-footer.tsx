@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="site-footer__main">
         <Link href="/" className="site-footer__logo" aria-label="VAIB home">
           <img
-            src="/vaib-logo.svg"
+            src="/vaib-logo-temp.png"
             alt="VAIB"
             width={200}
             height={80}
