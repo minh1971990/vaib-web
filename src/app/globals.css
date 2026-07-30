@@ -163,17 +163,16 @@ html {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 120px;
-  height: 47px;
+  width: auto;
+  height: 120px;
   transform: translate(-50%, -50%);
 }
 
 .nav-bar__logo-image {
   display: block;
-  width: clamp(80px, 8vw, 120px);
-  height: auto;
-  max-height: 47px;
-  aspect-ratio: 120 / 48;
+  width: auto;
+  height: clamp(78px, 9.5vh, 120px);
+  max-height: 120px;
   object-fit: contain;
 }
 
@@ -479,15 +478,16 @@ body.vaib-loading-active {
     position: static;
     top: auto;
     left: auto;
-    width: 100px;
+    width: auto;
     height: auto;
     transform: none;
     justify-content: flex-start;
   }
 
   .nav-bar__logo--mobile .nav-bar__logo-image {
-    width: 100px;
-    max-height: 40px;
+    width: auto;
+    height: 80px;
+    max-height: 80px;
   }
 
   .nav-bar--menu-open {
@@ -513,7 +513,8 @@ body.vaib-loading-active {
   }
 
   .nav-bar__logo-image {
-    width: 80px;
+    height: 72px;
+    max-height: 72px;
   }
 }
 
@@ -4554,10 +4555,9 @@ body.vaib-loading-active {
 
 .site-footer__logo-image {
   display: block;
-  width: clamp(120px, 14vw, 200px);
-  height: auto;
-  max-height: 80px;
-  aspect-ratio: 120 / 48;
+  width: auto;
+  height: clamp(144px, 20vh, 220px);
+  max-height: 220px;
   object-fit: contain;
 }
 

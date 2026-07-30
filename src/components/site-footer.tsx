@@ -10,8 +10,8 @@ export function SiteFooter() {
           <img
             src="/vaib-logo-temp.png"
             alt="VAIB"
-            width={200}
-            height={80}
+            width={124}
+            height={220}
             className="site-footer__logo-image"
           />
         </Link>
