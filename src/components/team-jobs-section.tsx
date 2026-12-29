@@ -1,9 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { teamJobs } from "@/data/team-jobs";
+import { jobPostingCardImage } from "@/data/job-postings";
+import {
+  formatJobPostedDate,
+  getPublishedJobPostings,
+} from "@/lib/job-postings";
 import { displayFont, inter, interBody } from "@/lib/fonts";
 
-export function TeamJobsSection() {
+export async function TeamJobsSection() {
+  const jobs = await getPublishedJobPostings();
+
   return (
     <section className="home-section team-jobs" aria-labelledby="team-jobs-heading">
       <div className="team-section-heading team-section-heading--wide">
@@ -17,11 +23,15 @@ export function TeamJobsSection() {
       </div>
 
       <div className="team-jobs__grid">
-        {teamJobs.map((job) => (
-          <article key={job.id} className="project-card project-card--compact team-job-card">
+        {jobs.map((job) => (
+          <Link
+            key={job.id}
+            href={`/jobs/${job.id}`}
+            className="project-card project-card--compact team-job-card team-job-card--link"
+          >
             <div className="project-card__image project-card__image--compact">
               <Image
-                src={job.image}
+                src={jobPostingCardImage}
                 alt=""
                 fill
                 className="object-cover"
@@ -30,18 +40,16 @@ export function TeamJobsSection() {
             </div>
 
             <div className="project-card__meta team-job-card__meta">
-              <h3 className={`project-card__title ${inter.className}`}>
-                {job.title}
-              </h3>
+              <h3 className={`project-card__title ${inter.className}`}>{job.title}</h3>
               <p className={`team-job-card__description ${interBody.className}`}>
                 {job.description}
               </p>
               <div className="project-card__footer">
                 <div className="project-card__info">
-                  <span>{job.type}</span>
+                  <span>{formatJobPostedDate(job.datePosted)}</span>
                   <span className="project-card__divider" />
                 </div>
-                <Link href="#" className="project-card__link">
+                <span className="project-card__link">
                   Chi tiết
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                     <path
@@ -52,14 +60,14 @@ export function TeamJobsSection() {
                       strokeLinejoin="round"
                     />
                   </svg>
-                </Link>
+                </span>
               </div>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
 
-      <button type="button" className={`team-jobs__more ${interBody.className}`}>
+      <Link href="/contact" className={`team-jobs__more ${interBody.className}`}>
         <span>Xem Thêm</span>
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path
@@ -70,7 +78,7 @@ export function TeamJobsSection() {
             strokeLinejoin="round"
           />
         </svg>
-      </button>
+      </Link>
     </section>
   );
 }

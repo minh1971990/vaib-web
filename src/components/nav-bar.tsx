@@ -86,8 +86,8 @@ export function NavBar() {
               <img
                 src="/vaib-logo-temp.png"
                 alt="VAIB"
-                width={68}
-                height={120}
+                width={108}
+                height={190}
                 className="nav-bar__logo-image"
               />
             </Link>
@@ -111,8 +111,8 @@ export function NavBar() {
               <img
                 src="/vaib-logo-temp.png"
                 alt="VAIB"
-                width={45}
-                height={80}
+                width={61}
+                height={108}
                 className="nav-bar__logo-image"
               />
             </Link>
